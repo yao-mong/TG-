@@ -321,3 +321,24 @@ versionCode 73149 / versionName 13.2.7 / 包名 com.geekrem.messenger
   差异只剩包名/旧安装数据/账号槽位，本版为对照实验：只换包名，槽位回到 4
 - APK：output/Geekgram-13.3.6-73309.apk + 安装说明
 - 未在真机运行（沙箱无设备）
+
+## Geekgram 13.3.11（2026-12-04，v25 · 热重启 + 去掉导入说明）
+- 需求：①能不能热重启 ②把导入文件那里的说明去掉
+- 底版：13.3.6 正式版（73309）继续往上，未动 13.3.6 基线的其它逻辑
+- 新增 `org.telegram.messenger.GeekgramRestart`
+  - `hot(Activity)`：进程内重建界面栈（`FLAG_ACTIVITY_NEW_TASK|CLEAR_TASK` 重新拉 LaunchActivity），
+    不退出进程、不重载账号；`GeekgramAccountImport.hasPending()` 为真时返回 false（导入未生效不能热重启）
+  - `cold(Activity)`：原 killProcess + AlarmManager 拉起，延迟 800ms → 600ms
+- `AccountDataImportActivity`
+  - 删掉整个「说明」section（需要的文件/路径/成对存在那一段）
+  - 「其他」区改为「热重启（不退出应用）」+「完整重启（重载账号数据）」；
+    热重启返回 false 时提示「有一份导入还没生效，得完整重启一次」并走 cold
+  - 导入完成仍走 cold（原生层只在进程启动时读账号文件，绕不过）
+- `LoginActivity`：删掉 `fileLoginHint`（「选手机导出的账号文件，直接恢复到已登录」）及 updateColors 里的相关刷新
+- 版本：APP_VERSION_NAME=13.3.11 / APP_VERSION_CODE=7331 → versionCode 73319（> 73309）
+- 验证：BUILD SUCCESSFUL 6m20s；aapt2 → com.geekrem.messenger / 73319 / 13.3.11 / label Geekgram / arm64-v8a；
+  apksigner SHA-256 d221217b…526fd4（同前，可覆盖安装）；
+  dex 命中「热重启（不退出应用）」「完整重启（重载账号数据）」「有一份导入还没生效」，
+  旧说明串（选账号数据文件导进来 / 选手机导出的账号文件，直接恢复到已登录）命中 0
+- APK：output/Geekgram-13.3.11-73319.apk + 安装说明
+- 未在真机运行（沙箱无设备）
