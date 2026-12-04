@@ -342,3 +342,22 @@ versionCode 73149 / versionName 13.2.7 / 包名 com.geekrem.messenger
   旧说明串（选账号数据文件导进来 / 选手机导出的账号文件，直接恢复到已登录）命中 0
 - APK：output/Geekgram-13.3.11-73319.apk + 安装说明
 - 未在真机运行（沙箱无设备）
+
+## Geekgram 13.3.12（2026-12-04，v26 · 只留热重启）
+- 需求：直接热重启，把冷重启（完整重启）去掉
+- `AccountDataImportActivity`「其他」区
+  - 删除「完整重启（重载账号数据）」按钮（`GeekgramRestart.cold` 的唯一 UI 入口）
+  - 热重启按钮文案改为「热重启」；`hot()` 返回 false 时只弹提示
+    「有一份导入还没生效，退出应用重新打开后才生效」，不再自动转 cold
+- `GeekgramRestart.hot()` 的 javadoc 去掉「改走 cold」的说明；cold() 本体保留
+  （仍被导入完成流程调用，见下）
+- 保留：导入完成后自动重启一次（原生层只在进程启动时读账号文件，绕不过，
+  属于导入流程的一部分，不是 UI 上的冷重启入口）
+- 版本：APP_VERSION_NAME=13.3.12 / APP_VERSION_CODE=7332 → versionCode 73329（> 73319）
+- 验证：BUILD SUCCESSFUL 9m18s（:TMessagesProj_App:assembleAfatRelease）
+  - aapt2 → com.geekrem.messenger / 73329 / 13.3.12 / label Geekgram / arm64-v8a
+  - apksigner SHA-256 d221217b…526fd4（同前，可覆盖安装）
+  - dex 字符串实测：「热重启」1 处、「退出应用重新打开后才生效」1 处、
+    「有一份导入还没生效」1 处；「完整重启」0 处（按钮确实已从包内消失）
+- APK：output/Geekgram-13.3.12-73329.apk + 安装说明
+- 未在真机运行（沙箱无设备）

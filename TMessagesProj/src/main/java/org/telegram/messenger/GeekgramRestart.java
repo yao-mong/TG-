@@ -35,8 +35,7 @@ public final class GeekgramRestart {
     /**
      * 热重启：只重建界面，进程不退出。
      *
-     * @return false 表示这次不能热重启（有一份导入还没生效，或者启动界面拉不起来），
-     *         调用方应该提示用户或改走 {@link #cold(Activity)}。
+     * @return false 表示这次不能热重启（有一份导入还没生效，或者启动界面拉不起来）。
      */
     public static boolean hot(Activity activity) {
         if (activity == null || activity.isFinishing()) {

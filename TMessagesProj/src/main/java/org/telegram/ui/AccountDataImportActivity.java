@@ -82,13 +82,11 @@ public class AccountDataImportActivity extends Activity {
 
         GeekgramUi.section(screen.content, "其他");
         LinearLayout others = GeekgramUi.card(this);
-        GeekgramUi.addAction(others, "热重启（不退出应用）", GeekgramUi.accent(), true, v -> {
+        GeekgramUi.addAction(others, "热重启", GeekgramUi.accent(), true, v -> {
             if (!GeekgramRestart.hot(this)) {
-                Toast.makeText(this, "有一份导入还没生效，得完整重启一次", Toast.LENGTH_SHORT).show();
-                GeekgramRestart.cold(this);
+                Toast.makeText(this, "有一份导入还没生效，退出应用重新打开后才生效", Toast.LENGTH_LONG).show();
             }
         });
-        GeekgramUi.addAction(others, "完整重启（重载账号数据）", GeekgramUi.accent(), false, v -> GeekgramRestart.cold(this));
         GeekgramUi.addAction(others, "导出当前账号数据（zip）", GeekgramUi.accent(), false, v -> {
             try {
                 startActivity(new Intent(this, AccountDataExportActivity.class));
