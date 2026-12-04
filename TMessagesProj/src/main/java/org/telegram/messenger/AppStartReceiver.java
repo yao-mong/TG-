@@ -23,6 +23,10 @@ public class AppStartReceiver extends BroadcastReceiver {
                     SharedConfig.saveConfig();
                 }
                 ApplicationLoader.startPushService();
+                try {
+                    GeekgramHeartbeat.schedule(context);
+                } catch (Throwable ignore) {
+                }
             });
         }
     }

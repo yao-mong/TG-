@@ -464,6 +464,11 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
             GeekgramUpdateChecker.checkOnStart(this);
         } catch (Throwable ignore) {
         }
+        // Geekgram: 拉后台公告，有没看过的在界面出来后弹
+        try {
+            org.telegram.messenger.GeekgramAnnounce.checkOnStart(this);
+        } catch (Throwable ignore) {
+        }
         Theme.createCommonChatResources();
         Theme.createDialogsResources(this);
         if (SharedConfig.passcodeHash.length() != 0 && SharedConfig.appLocked) {

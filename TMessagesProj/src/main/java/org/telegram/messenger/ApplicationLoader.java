@@ -375,6 +375,12 @@ public class ApplicationLoader extends Application {
         LauncherIconController.tryFixLauncherIconIfNeeded();
         ProxyRotationController.init();
 
+        // Geekgram: 每天早上 8:00 向云更新报一次心跳（打开 APP 时超过 6 小时也会补一次）
+        try {
+            GeekgramHeartbeat.onAppStart(applicationContext);
+        } catch (Throwable ignore) {
+        }
+
         // Geekgram: 启动后自动探测本机 Clash，探到就接管连接（可在代理页关闭）；
         // 如果填过订阅，再把内置内核拉起来接管
         AndroidUtilities.runOnUIThread(() -> {

@@ -361,3 +361,27 @@ versionCode 73149 / versionName 13.2.7 / 包名 com.geekrem.messenger
     「有一份导入还没生效」1 处；「完整重启」0 处（按钮确实已从包内消失）
 - APK：output/Geekgram-13.3.12-73329.apk + 安装说明
 - 未在真机运行（沙箱无设备）
+
+## Geekgram 13.3.13（2026-12-04，v27 · 公告系统 + 每日 8 点心跳）
+- 需求：①云更新网页里加公告系统，APP 显示公告 ②每天早上 8 点 APP 向云更新发心跳
+- 后台（Cloudflare Pages `geekgram-update`，工程 `geekgram-cloud/`）升到 1.1.0：
+  - 新增 `GET /api/v1/announce?app=&vc=`（按启用/时间窗/版本区间过滤，置顶优先）
+  - 新增 `POST /api/v1/heartbeat`（记录版本/机型/系统/账号数/设备哈希，KV `hb:<hash>`，TTL 120 天）
+  - 新增管理端 `/api/admin/announces`（GET/POST/DELETE）、`/api/admin/heartbeats`
+  - 公告数据存在 app doc 的 `announcements[]`；字段 id/title/body/level/pinned/enabled/repeat/minVersionCode/maxVersionCode/startAt/endAt
+  - 管理页加「版本发布 / 公告 / 心跳」三个标签；公告新建/编辑/删除、心跳统计与设备列表
+- APP：
+  - 新增 `GeekgramAnnounce`：启动拉公告，已读记录在 `geekgram_announce_read`；紧急级别不可关闭；`repeat=false` 只弹一次
+  - 新增 `GeekgramHeartbeat` + `GeekgramHeartbeatReceiver`：`AlarmManager.setAndAllowWhileIdle` 每天 8:00（本地时间），
+    开机由 `AppStartReceiver` 重排；启动时距上次 >6h 补报（`geekgram_heartbeat_last`）
+  - 接线：Manifest 注册接收器、`LaunchActivity` 调公告、`ApplicationLoader` 调心跳、设置页加「公告」入口
+  - 版本：APP_VERSION_NAME=13.3.13 / APP_VERSION_CODE=7333 → versionCode 73339（> 73329）
+- 验证：
+  - worker：本地 KV mock 全用例通过（登录、建公告、版本区间过滤、停用、时间窗、心跳累加、心跳列表、未授权 401、缺参 400）
+  - BUILD SUCCESSFUL 10m34s；aapt2 → com.geekrem.messenger / 73339 / 13.3.13 / label Geekgram / arm64-v8a
+  - 签名 SHA-256 d221217b…526fd4（同前，可覆盖安装）
+  - dex 实测：`/api/v1/announce`、`/api/v1/heartbeat`、`geekgram_announce_read`、`geekgram_heartbeat_last`、
+    「后台发布的通知，点开查看」「公告（」「知道了」均在包内；Manifest 内 `GeekgramHeartbeatReceiver` 已注册
+  - 未在真机运行（沙箱无设备）
+- 待办：后台需部署（线上仍是 1.1.0 之前的版本，部署要 Cloudflare API Token）
+- APK：output/Geekgram-13.3.13-73339.apk + 安装说明

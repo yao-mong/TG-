@@ -114,6 +114,16 @@ public class GeekgramSettingsActivity extends Activity {
         updateSub = new TextView(this);
         addRow("检查更新", updateSub, v -> checkUpdate());
 
+        TextView announceSub = new TextView(this);
+        announceSub.setText("后台发布的通知，点开查看");
+        addRow("公告", announceSub, v -> {
+            try {
+                org.telegram.messenger.GeekgramAnnounce.showLatest(this);
+            } catch (Throwable e) {
+                Toast.makeText(this, "打不开公告", Toast.LENGTH_SHORT).show();
+            }
+        });
+
         revokeSub = new TextView(this);
         addRow("防撤回(本地缓存)", revokeSub, v -> {
             GeekgramRevokeCache.setEnabled(!GeekgramRevokeCache.isEnabled());
