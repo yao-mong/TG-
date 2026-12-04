@@ -1,251 +1,411 @@
 /*
  * Geekgram - 设置里的专属页
  *
- * 检查更新、改云更新服务器、防撤回开关、撤回记录,全都收在这里。
- * 代理页里那个「检查更新」已经隐藏,避免两处重复。
+ * 界面完全按 Telegram 原生设置页来做：原生标题栏、分组卡片、原生行控件
+ * （TextSettingsCell / TextCheckCell / HeaderCell / TextInfoPrivacyCell），
+ * 跟随主题与深色模式，行为和其它设置页一致。
+ *
+ * 检查更新、云更新公告、防撤回开关、撤回记录、本地会员、节点、导出账号数据都在这里。
  */
 package org.telegram.ui;
 
-import android.app.Activity;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.GradientDrawable;
-import android.os.Build;
-import android.os.Bundle;
-import android.text.InputType;
+import android.annotation.SuppressLint;
+import android.content.Context;
 import android.text.TextUtils;
-import android.util.TypedValue;
-import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.EditText;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.ScrollView;
-import android.widget.TextView;
 import android.widget.Toast;
 
-import org.telegram.messenger.AndroidUtilities;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.recyclerview.widget.DefaultItemAnimator;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import org.telegram.messenger.ClashCoreManager;
+import org.telegram.messenger.GeekgramAnnounce;
 import org.telegram.messenger.GeekgramRevokeCache;
 import org.telegram.messenger.GeekgramUpdateChecker;
-import org.telegram.messenger.ClashCoreManager;
+import org.telegram.messenger.R;
 import org.telegram.messenger.UserConfig;
-import org.telegram.ui.ActionBar.AlertDialog;
-import org.telegram.ui.ActionBar.Theme;
+import org.telegram.ui.ActionBar.ActionBar;
+import org.telegram.ui.ActionBar.BaseFragment;
+import org.telegram.ui.Cells.HeaderCell;
+import org.telegram.ui.Cells.TextCheckCell;
+import org.telegram.ui.Cells.TextInfoPrivacyCell;
+import org.telegram.ui.Cells.TextSettingsCell;
+import org.telegram.ui.Components.CubicBezierInterpolator;
+import org.telegram.ui.Components.ListView.AdapterWithDiffUtils;
+import org.telegram.ui.Components.RecyclerListView;
 
-public class GeekgramSettingsActivity extends Activity {
+import java.util.ArrayList;
+import java.util.Objects;
 
-    private LinearLayout content;
-    private TextView updateSub;
-    private TextView revokeSub;
-    private TextView recordSub;
-    private TextView premiumSub;
-    private TextView nodeSub;
-    private TextView hideCoreSub;
+public class GeekgramSettingsActivity extends BaseFragment {
+
+    private static final int VIEW_TYPE_HEADER = 0;
+    private static final int VIEW_TYPE_TEXT = 1;
+    private static final int VIEW_TYPE_CHECK = 2;
+    private static final int VIEW_TYPE_SHADOW = 3;
+
+    private static final int ID_VERSION = 0;
+    private static final int ID_UPDATE = 1;
+    private static final int ID_ANNOUNCE = 2;
+    private static final int ID_REVOKE = 3;
+    private static final int ID_RECORDS = 4;
+    private static final int ID_PREMIUM = 5;
+    private static final int ID_NODES = 6;
+    private static final int ID_HIDE_CORE = 7;
+    private static final int ID_EXPORT = 8;
+
+    private RecyclerListView listView;
+    private ListAdapter adapter;
+    private final ArrayList<ItemInner> items = new ArrayList<>();
+    private final ArrayList<ItemInner> oldItems = new ArrayList<>();
 
     @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-
-        final int bg = Theme.getColor(Theme.key_windowBackgroundWhite);
-        getWindow().setBackgroundDrawable(new ColorDrawable(bg));
-        getWindow().setStatusBarColor(bg);
-        getWindow().setNavigationBarColor(bg);
-        if (Build.VERSION.SDK_INT >= 23) {
-            int flags = getWindow().getDecorView().getSystemUiVisibility();
-            if (Theme.isCurrentThemeDark()) {
-                flags &= ~View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
-            } else {
-                flags |= View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
-            }
-            getWindow().getDecorView().setSystemUiVisibility(flags);
-        }
-
-        FrameLayout root = new FrameLayout(this);
-        root.setBackgroundColor(bg);
-
-        LinearLayout header = new LinearLayout(this);
-        header.setOrientation(LinearLayout.HORIZONTAL);
-        header.setGravity(Gravity.CENTER_VERTICAL);
-        header.setPadding(dp(12), dp(14), dp(12), dp(10));
-
-        TextView back = new TextView(this);
-        back.setText("‹");
-        back.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 26);
-        back.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlackText));
-        back.setGravity(Gravity.CENTER);
-        back.setPadding(dp(6), 0, dp(10), dp(2));
-        back.setOnClickListener(v -> finish());
-        header.addView(back, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-
-        TextView title = new TextView(this);
-        title.setText("Geekgram");
-        title.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 20);
-        title.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlackText));
-        LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-        header.addView(title, tlp);
-
-        TextView version = new TextView(this);
-        version.setText(GeekgramUpdateChecker.getVersionLine());
-        version.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 12);
-        version.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteGrayText));
-        header.addView(version);
-
-        root.addView(header, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP));
-
-        ScrollView scroll = new ScrollView(this);
-        scroll.setFillViewport(true);
-        content = new LinearLayout(this);
-        content.setOrientation(LinearLayout.VERTICAL);
-        content.setPadding(0, dp(56), 0, dp(24));
-        scroll.addView(content);
-        root.addView(scroll, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-
-        setContentView(root);
-        buildRows();
+    protected boolean useSimpleActionBar() {
+        return true;
     }
 
     @Override
-    protected void onResume() {
+    public View createView(Context context) {
+        setHasOwnBackground(true);
+
+        simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
+        simpleActionBar.setTitle("Geekgram");
+        simpleActionBar.setActionBarMenuOnItemClick(new ActionBar.ActionBarMenuOnItemClick() {
+            @Override
+            public void onItemClick(int id) {
+                if (id == -1) {
+                    finishFragment();
+                }
+            }
+        });
+
+        fragmentView = new android.widget.FrameLayout(context);
+        android.widget.FrameLayout frameLayout = (android.widget.FrameLayout) fragmentView;
+
+        listView = new RecyclerListView(context);
+        listView.setSections();
+        listView.setLayoutManager(new LinearLayoutManager(context, LinearLayoutManager.VERTICAL, false));
+        listView.setVerticalScrollBarEnabled(false);
+        listView.setSectionsDrawBackground(true);
+        listView.setLayoutAnimation(null);
+        listView.setAdapter(adapter = new ListAdapter());
+        DefaultItemAnimator itemAnimator = new DefaultItemAnimator();
+        itemAnimator.setDurations(350);
+        itemAnimator.setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT);
+        itemAnimator.setDelayAnimations(false);
+        itemAnimator.setSupportsChangeAnimations(false);
+        listView.setItemAnimator(itemAnimator);
+        frameLayout.addView(listView, org.telegram.ui.Components.LayoutHelper.createFrame(
+                org.telegram.ui.Components.LayoutHelper.MATCH_PARENT,
+                org.telegram.ui.Components.LayoutHelper.MATCH_PARENT));
+        listView.setOnItemClickListener((view, position) -> onItemClick(view, position));
+
+        updateItems(false);
+        return fragmentView;
+    }
+
+    @Override
+    public void onResume() {
         super.onResume();
-        refreshSubtitles();
+        if (listView != null) {
+            updateItems(true);
+        }
     }
 
-    private void buildRows() {
-        updateSub = new TextView(this);
-        addRow("检查更新", updateSub, v -> checkUpdate());
-
-        TextView announceSub = new TextView(this);
-        announceSub.setText("后台发布的通知，点开查看");
-        addRow("公告", announceSub, v -> {
-            try {
-                org.telegram.messenger.GeekgramAnnounce.showLatest(this);
-            } catch (Throwable e) {
-                Toast.makeText(this, "打不开公告", Toast.LENGTH_SHORT).show();
+    private void onItemClick(View view, int position) {
+        if (position < 0 || position >= items.size()) {
+            return;
+        }
+        final ItemInner item = items.get(position);
+        switch (item.id) {
+            case ID_UPDATE:
+                checkUpdate();
+                break;
+            case ID_ANNOUNCE:
+                try {
+                    GeekgramAnnounce.showLatest(getParentActivity());
+                } catch (Throwable e) {
+                    toast("打不开公告");
+                }
+                break;
+            case ID_REVOKE: {
+                final boolean next = !GeekgramRevokeCache.isEnabled();
+                GeekgramRevokeCache.setEnabled(next);
+                if (view instanceof TextCheckCell) {
+                    ((TextCheckCell) view).setChecked(next);
+                }
+                updateItems(true);
+                toast(next ? "防撤回已开启" : "防撤回已关闭");
+                break;
             }
-        });
-
-        revokeSub = new TextView(this);
-        addRow("防撤回(本地缓存)", revokeSub, v -> {
-            GeekgramRevokeCache.setEnabled(!GeekgramRevokeCache.isEnabled());
-            refreshSubtitles();
-            Toast.makeText(this, GeekgramRevokeCache.isEnabled() ? "防撤回已开启" : "防撤回已关闭", Toast.LENGTH_SHORT).show();
-        });
-
-        recordSub = new TextView(this);
-        addRow("撤回记录", recordSub, v -> startActivity(new android.content.Intent(this, GeekgramRevokeActivity.class)));
-
-        premiumSub = new TextView(this);
-        addRow("本地会员（Premium）", premiumSub, v -> {
-            boolean next = !UserConfig.isLocalPremiumEnabled();
-            UserConfig.setLocalPremiumEnabled(next);
-            refreshSubtitles();
-            Toast.makeText(this, next ? "本地会员已开启" : "本地会员已关闭", Toast.LENGTH_SHORT).show();
-        });
-
-        nodeSub = new TextView(this);
-        addRow("节点选择", nodeSub, v -> {
-            try {
-                startActivity(new android.content.Intent(this, ProxyNodeActivity.class));
-            } catch (Throwable e) {
-                Toast.makeText(this, "打不开节点选择", Toast.LENGTH_SHORT).show();
+            case ID_RECORDS:
+                if (getParentActivity() != null) getParentActivity().startActivity(new android.content.Intent(getParentActivity(), GeekgramRevokeActivity.class));
+                break;
+            case ID_PREMIUM: {
+                final boolean next = !UserConfig.isLocalPremiumEnabled();
+                UserConfig.setLocalPremiumEnabled(next);
+                if (view instanceof TextCheckCell) {
+                    ((TextCheckCell) view).setChecked(next);
+                }
+                updateItems(true);
+                toast(next ? "本地会员已开启" : "本地会员已关闭");
+                break;
             }
-        });
-
-        hideCoreSub = new TextView(this);
-        addRow("隐藏内核面板入口", hideCoreSub, v -> {
-            boolean next = !ClashCoreManager.isCorePanelHidden();
-            ClashCoreManager.setCorePanelHidden(next);
-            refreshSubtitles();
-            Toast.makeText(this, next ? "代理页已隐藏内核面板入口" : "代理页已显示内核面板入口", Toast.LENGTH_SHORT).show();
-        });
-
-        TextView exportSub = new TextView(this);
-        addRow("导出账号数据", exportSub, v -> {
-            try {
-                startActivity(new android.content.Intent(this, AccountDataExportActivity.class));
-            } catch (Throwable e) {
-                Toast.makeText(this, "打不开导出页", Toast.LENGTH_SHORT).show();
+            case ID_NODES:
+                try {
+                    if (getParentActivity() != null) getParentActivity().startActivity(new android.content.Intent(getParentActivity(), ProxyNodeActivity.class));
+                } catch (Throwable e) {
+                    toast("打不开节点选择");
+                }
+                break;
+            case ID_HIDE_CORE: {
+                final boolean next = !ClashCoreManager.isCorePanelHidden();
+                ClashCoreManager.setCorePanelHidden(next);
+                if (view instanceof TextCheckCell) {
+                    ((TextCheckCell) view).setChecked(next);
+                }
+                updateItems(true);
+                toast(next ? "代理页已隐藏内核面板入口" : "代理页已显示内核面板入口");
+                break;
             }
-        });
-        exportSub.setText("打包成 zip · 换机免验证码登录");
-
-        TextView note = new TextView(this);
-        note.setText("更新走固定的云更新服务器,官方 Telegram 更新通道已关闭。\n对方撤回消息时,原文会先存在本机,撤回了也能在「撤回记录」里翻看。\n本地会员只改本机显示,不改服务器上的真实订阅状态。");
-        note.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 13);
-        note.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteGrayText));
-        note.setLineSpacing(dp(4), 1f);
-        note.setPadding(dp(18), dp(18), dp(18), dp(18));
-        content.addView(note);
-
-        refreshSubtitles();
-    }
-
-    private void refreshSubtitles() {
-        String info = GeekgramUpdateChecker.getLastInfo() != null && GeekgramUpdateChecker.getLastInfo().hasUpdate
-                ? "有新版本可更新" : "点击检查是否有新版本";
-        updateSub.setText(info);
-        boolean on = GeekgramRevokeCache.isEnabled();
-        int count = GeekgramRevokeCache.count();
-        revokeSub.setText((on ? "已开启" : "已关闭") + " · 已缓存 " + count + " 条");
-        recordSub.setText(count > 0 ? "共 " + count + " 条,点开查看" : "还没有记录");
-        premiumSub.setText(UserConfig.isLocalPremiumEnabled() ? "已开启 · 本地解锁各项会员功能" : "已关闭 · 按账号真实状态显示");
-        String sel = ClashCoreManager.selectionText();
-        nodeSub.setText(ClashCoreManager.isRunning()
-                ? ("内核运行中 · 当前 " + (TextUtils.isEmpty(sel) ? "自动选择" : sel))
-                : "自动选择 / 地区分组 / 手动切换");
-        if (hideCoreSub != null) {
-            hideCoreSub.setText(ClashCoreManager.isCorePanelHidden()
-                    ? "已隐藏 · 代理页不显示这一行"
-                    : "显示中 · 点一下隐藏代理页的内核面板入口");
+            case ID_EXPORT:
+                try {
+                    if (getParentActivity() != null) getParentActivity().startActivity(new android.content.Intent(getParentActivity(), AccountDataExportActivity.class));
+                } catch (Throwable e) {
+                    toast("打不开导出页");
+                }
+                break;
         }
     }
 
     private void checkUpdate() {
-        Toast.makeText(this, "正在检查…", Toast.LENGTH_SHORT).show();
-        GeekgramUpdateChecker.checkAsync(this, true, (ok, error, info) -> {
+        if (getParentActivity() == null) {
+            return;
+        }
+        toast("正在检查…");
+        GeekgramUpdateChecker.checkAsync(getParentActivity(), true, (ok, error, info) -> {
+            if (getParentActivity() == null) {
+                return;
+            }
             if (!ok) {
-                Toast.makeText(this, "检查失败:" + (error == null ? "网络不可用" : error), Toast.LENGTH_LONG).show();
+                toast("检查失败：" + (error == null ? "网络不可用" : error));
                 return;
             }
+            updateItems(true);
             if (info == null || !info.hasUpdate) {
-                Toast.makeText(this, "已是最新版本 " + GeekgramUpdateChecker.getVersionLine(), Toast.LENGTH_SHORT).show();
+                toast("已是最新版本 " + GeekgramUpdateChecker.getVersionLine());
                 return;
             }
-            refreshSubtitles();
-            GeekgramUpdateChecker.showAnnouncement(this, info);
+            GeekgramUpdateChecker.showAnnouncement(getParentActivity(), info);
         });
     }
 
-    private void addRow(String title, TextView subView, View.OnClickListener onClick) {
-        LinearLayout row = new LinearLayout(this);
-        row.setOrientation(LinearLayout.VERTICAL);
-        row.setPadding(dp(18), dp(14), dp(18), dp(14));
-        row.setOnClickListener(onClick);
-
-        TextView t = new TextView(this);
-        t.setText(title);
-        t.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 16);
-        t.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlackText));
-        row.addView(t);
-
-        subView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 13);
-        subView.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteGrayText));
-        subView.setSingleLine(true);
-        subView.setEllipsize(TextUtils.TruncateAt.END);
-        LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        slp.topMargin = dp(3);
-        row.addView(subView, slp);
-
-        content.addView(row, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-
-        View divider = new View(this);
-        divider.setBackgroundColor(Theme.getColor(Theme.key_divider));
-        LinearLayout.LayoutParams dlp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(1) > 0 ? dp(1) : 1);
-        dlp.leftMargin = dp(18);
-        content.addView(divider, dlp);
+    private void toast(CharSequence text) {
+        if (getParentActivity() == null) {
+            return;
+        }
+        Toast.makeText(getParentActivity(), text, Toast.LENGTH_SHORT).show();
     }
 
-    private int dp(float v) {
-        return AndroidUtilities.dp(v);
+    private void updateItems(boolean animated) {
+        oldItems.clear();
+        oldItems.addAll(items);
+        items.clear();
+
+        final boolean hasUpdate = GeekgramUpdateChecker.getLastInfo() != null
+                && GeekgramUpdateChecker.getLastInfo().hasUpdate;
+
+        items.add(new ItemInner(VIEW_TYPE_HEADER, -1, "关于"));
+        items.add(new ItemInner(VIEW_TYPE_TEXT, ID_VERSION, GeekgramUpdateChecker.getVersionLine()));
+        items.add(new ItemInner(VIEW_TYPE_TEXT, ID_UPDATE, hasUpdate ? "有新版本可更新" : "已是最新"));
+        items.add(new ItemInner(VIEW_TYPE_TEXT, ID_ANNOUNCE, "查看后台发布的公告"));
+        items.add(new ItemInner(VIEW_TYPE_SHADOW, -1, "更新走自有云更新服务器，官方 Telegram 更新通道已关闭。"));
+
+        items.add(new ItemInner(VIEW_TYPE_HEADER, -2, "消息与隐私"));
+        items.add(new ItemInner(VIEW_TYPE_CHECK, ID_REVOKE, null));
+        items.add(new ItemInner(VIEW_TYPE_TEXT, ID_RECORDS,
+                GeekgramRevokeCache.count() > 0 ? "共 " + GeekgramRevokeCache.count() + " 条" : "还没有记录"));
+        items.add(new ItemInner(VIEW_TYPE_SHADOW, -1, GeekgramRevokeCache.isEnabled()
+                ? "已缓存 " + GeekgramRevokeCache.count() + " 条。对方撤回消息时，原文会先存在本机，可以在「撤回记录」里翻看。"
+                : "开启后，对方撤回消息时原文会留在本机，撤回的也能在「撤回记录」里翻看。"));
+
+        items.add(new ItemInner(VIEW_TYPE_HEADER, -3, "会员"));
+        items.add(new ItemInner(VIEW_TYPE_CHECK, ID_PREMIUM, null));
+        items.add(new ItemInner(VIEW_TYPE_SHADOW, -1, "只改本机显示，不改服务器上的真实订阅状态。"));
+
+        items.add(new ItemInner(VIEW_TYPE_HEADER, -4, "网络"));
+        final String sel = ClashCoreManager.selectionText();
+        items.add(new ItemInner(VIEW_TYPE_TEXT, ID_NODES,
+                ClashCoreManager.isRunning()
+                        ? (TextUtils.isEmpty(sel) ? "内核运行中 · 自动选择" : "内核运行中 · " + sel)
+                        : "自动选择 / 地区分组 / 手动切换"));
+        items.add(new ItemInner(VIEW_TYPE_CHECK, ID_HIDE_CORE, null));
+        items.add(new ItemInner(VIEW_TYPE_SHADOW, -1, ClashCoreManager.isCorePanelHidden()
+                ? "代理页现在不显示内核面板入口。"
+                : "代理页里会显示内核面板入口，点一下可以隐藏。"));
+
+        items.add(new ItemInner(VIEW_TYPE_HEADER, -5, "账号"));
+        items.add(new ItemInner(VIEW_TYPE_TEXT, ID_EXPORT, "打包成 zip · 换机免验证码登录"));
+        items.add(new ItemInner(VIEW_TYPE_SHADOW, -1, null));
+
+        if (adapter == null) {
+            return;
+        }
+        if (animated) {
+            adapter.setItems(oldItems, items);
+        } else {
+            adapter.notifyDataSetChanged();
+        }
+    }
+
+    private static class ItemInner extends AdapterWithDiffUtils.Item {
+        public final CharSequence text;
+        public final int id;
+
+        public ItemInner(int viewType, int id, CharSequence text) {
+            super(viewType, false);
+            this.id = id;
+            this.text = text;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) return true;
+            if (o == null || getClass() != o.getClass()) return false;
+            ItemInner item = (ItemInner) o;
+            return id == item.id && Objects.equals(text, item.text);
+        }
+    }
+
+    private class ListAdapter extends AdapterWithDiffUtils {
+
+        @NonNull
+        @Override
+        public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+            final View view;
+            if (viewType == VIEW_TYPE_HEADER) {
+                view = new HeaderCell(getContext());
+            } else if (viewType == VIEW_TYPE_CHECK) {
+                view = new TextCheckCell(getContext());
+            } else if (viewType == VIEW_TYPE_TEXT) {
+                view = new TextSettingsCell(getContext());
+            } else {
+                view = new TextInfoPrivacyCell(getContext());
+            }
+            return new RecyclerListView.Holder(view);
+        }
+
+        @SuppressLint("SetTextI18n")
+        @Override
+        public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
+            if (position < 0 || position >= items.size()) {
+                return;
+            }
+            final ItemInner item = items.get(position);
+            final boolean divider = position + 1 < items.size() && items.get(position + 1).viewType == item.viewType;
+            switch (holder.getItemViewType()) {
+                case VIEW_TYPE_HEADER:
+                    ((HeaderCell) holder.itemView).setText(item.text);
+                    break;
+                case VIEW_TYPE_SHADOW: {
+                    final TextInfoPrivacyCell cell = (TextInfoPrivacyCell) holder.itemView;
+                    if (TextUtils.isEmpty(item.text)) {
+                        cell.setFixedSize(12);
+                        cell.setText(null);
+                    } else {
+                        cell.setFixedSize(0);
+                        cell.setText(item.text);
+                    }
+                    break;
+                }
+                case VIEW_TYPE_CHECK: {
+                    final TextCheckCell cell = (TextCheckCell) holder.itemView;
+                    if (item.id == ID_REVOKE) {
+                        cell.setTextAndCheck("防撤回（本地缓存）", GeekgramRevokeCache.isEnabled(), divider);
+                    } else if (item.id == ID_PREMIUM) {
+                        cell.setTextAndCheck("本地会员（Premium）", UserConfig.isLocalPremiumEnabled(), divider);
+                    } else if (item.id == ID_HIDE_CORE) {
+                        cell.setTextAndCheck("隐藏内核面板入口", ClashCoreManager.isCorePanelHidden(), divider);
+                    }
+                    break;
+                }
+                case VIEW_TYPE_TEXT: {
+                    final TextSettingsCell cell = (TextSettingsCell) holder.itemView;
+                    CharSequence title = "";
+                    CharSequence value = "";
+                    switch (item.id) {
+                        case ID_VERSION:
+                            title = "版本";
+                            value = item.text;
+                            break;
+                        case ID_UPDATE:
+                            title = "检查更新";
+                            value = item.text;
+                            break;
+                        case ID_ANNOUNCE:
+                            title = "公告";
+                            value = item.text;
+                            break;
+                        case ID_RECORDS:
+                            title = "撤回记录";
+                            value = item.text;
+                            break;
+                        case ID_NODES:
+                            title = "节点选择";
+                            value = item.text;
+                            break;
+                        case ID_EXPORT:
+                            title = "导出账号数据";
+                            value = item.text;
+                            break;
+                    }
+                    cell.setTextAndValue(title, value, divider);
+                    break;
+                }
+            }
+        }
+
+        @Override
+        public int getItemCount() {
+            return items.size();
+        }
+
+        @Override
+        public boolean isEnabled(RecyclerView.ViewHolder holder) {
+            final int type = holder.getItemViewType();
+            if (type == VIEW_TYPE_HEADER || type == VIEW_TYPE_SHADOW) {
+                return false;
+            }
+            if (type == VIEW_TYPE_TEXT) {
+                final int position = holder.getAdapterPosition();
+                if (position >= 0 && position < items.size()) {
+                    return items.get(position).id != ID_VERSION;
+                }
+            }
+            return true;
+        }
+
+        @Override
+        public int getItemViewType(int position) {
+            if (position < 0 || position >= items.size()) {
+                return 0;
+            }
+            return items.get(position).viewType;
+        }
+    }
+
+    @Override
+    public boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Nullable
+    @Override
+    protected RecyclerListView getListViewForSimpleGlass() {
+        return listView;
     }
 }

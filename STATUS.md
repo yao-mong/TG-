@@ -402,3 +402,28 @@ versionCode 73149 / versionName 13.2.7 / 包名 com.geekrem.messenger
   - 心跳端到端：POST `/api/v1/heartbeat` → recorded:true → KV 最终一致性约 45s 后 `/api/admin/heartbeats` 可见 → 统计 devices/active24h/totalBeats/byVersion 正确
   - 真实设备自动上报成功：Xiaomi 23013RK75C / Android 15 / 13.3.13（自检假设备已从 KV 删除）
 - 待办：无（APP 端 13.3.13 已在真机跑，心跳已通）
+
+## 2026-12-05 21:15 Geekgram 设置页 UI 重做（13.3.14 / 73349）
+
+- 问题：设置 → Geekgram 是手搓的普通 Activity（自己画 ‹ 返回、平铺文字行、纯文字说明），
+  和 Telegram 原生设置页完全两个风格
+- 改法：整个页面重写为 `BaseFragment`，走 Telegram 原生设置页那一套
+  - 原生标题栏（useSimpleActionBar + ic_ab_back + 玻璃效果 getListViewForSimpleGlass）
+  - `RecyclerListView.setSections()` 分组圆角卡片 + 分隔线
+  - 行控件：HeaderCell / TextSettingsCell / TextCheckCell / TextInfoPrivacyCell
+  - 分组：关于（版本/检查更新/公告）、消息与隐私（防撤回/撤回记录）、会员、网络（节点/隐藏内核面板）、账号（导出）
+  - 跟随主题与深色模式，onResume 自动刷新副标题
+- 入口：`SettingsActivity` case 31 由 `startActivity` 改为 `presentSettingFragment(new GeekgramSettingsActivity())`
+  （页内跳转与返回动画与官方设置页一致）
+- Manifest：删掉 `org.telegram.ui.GeekgramSettingsActivity` 的 `<activity>` 声明（现在是 Fragment，不是 Activity）
+- 版本：APP_VERSION_NAME=13.3.14 / APP_VERSION_CODE=7334 → 73349
+- 验证：
+  - BUILD SUCCESSFUL 3m39s
+  - aapt2：com.geekrem.messenger / 73349 / 13.3.14 / label Geekgram / arm64-v8a
+  - keytool：SHA256 D221217B…86526FD4（与前版一致，可覆盖）
+  - Manifest 内已无 GeekgramSettingsActivity 条目（0 处）
+  - dex 实测含新文案「关于」「消息与隐私」「已是最新」「本地会员（Premium）」「隐藏内核面板入口」；
+    旧手搓页文案「更新走固定的云更新服务器」「点击检查是否有新版本」= 0 处
+  - 未在真机运行（沙箱无设备）
+- 遗留：GeekgramRevokeActivity / AccountDataExportActivity 仍是旧手搓样式，未统一
+- APK：output/Geekgram-13.3.14-73349.apk

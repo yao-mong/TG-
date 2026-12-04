@@ -950,7 +950,7 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
                 presentSettingFragment(new TranslationSettingsActivity());
                 break;
             case 31:
-                getParentActivity().startActivity(new android.content.Intent(getParentActivity(), GeekgramSettingsActivity.class));
+                presentSettingFragment(new GeekgramSettingsActivity());
                 break;
 
             case 11:
