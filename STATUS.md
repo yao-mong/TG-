@@ -385,3 +385,20 @@ versionCode 73149 / versionName 13.2.7 / 包名 com.geekrem.messenger
   - 未在真机运行（沙箱无设备）
 - 待办：后台需部署（线上仍是 1.1.0 之前的版本，部署要 Cloudflare API Token）
 - APK：output/Geekgram-13.3.13-73339.apk + 安装说明
+
+## 2026-12-05 05:00 后台部署上线（1.1.0）
+- 线上 geekgram-update.pages.dev 已从 1.0.0 部署到 1.1.0（公告 + 心跳）
+  - 部署 deployment id：0592e8cd（wrangler pages deploy public --project-name geekgram-update --branch main）
+  - 线上记录：cbe7c1e9（首次 1.1.0）、0592e8cd（重部署，使 secrets 生效后保留的那次）
+- 发现并修复：线上原本**没有** ADMIN_PASSWORD，管理后台登录返回 500「服务端未设置 ADMIN_PASSWORD」
+  - 已 `wrangler pages secret put ADMIN_PASSWORD`（16 位随机）
+  - 已 `wrangler pages secret put SECRET`（48 位 hex，用作用户态签名）
+  - 注意：Pages secrets 需要**再部署一次**才会注入到运行中的 deployment，只上传 secret 不重部署无效
+- 线上实测（全部通过）：
+  - `/api/v1/health` → version 1.1.0
+  - `/admin` → 200，页面含「版本发布/公告/心跳」三标签
+  - `/api/admin/login` 正确密码 200 发 token；错误密码 500→（未设密码时的历史表现）；未授权 `/api/admin/*` → 401
+  - 公告端到端：后台 POST 建公告 → `/api/v1/announce` 客户端立即拉到 → 版本区间过滤（minVersionCode=99999，vc=73339 看不到 / vc=100000 看到）→ DELETE 清理，客户端回空数组
+  - 心跳端到端：POST `/api/v1/heartbeat` → recorded:true → KV 最终一致性约 45s 后 `/api/admin/heartbeats` 可见 → 统计 devices/active24h/totalBeats/byVersion 正确
+  - 真实设备自动上报成功：Xiaomi 23013RK75C / Android 15 / 13.3.13（自检假设备已从 KV 删除）
+- 待办：无（APP 端 13.3.13 已在真机跑，心跳已通）
