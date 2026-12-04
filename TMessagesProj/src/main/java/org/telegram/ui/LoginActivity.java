@@ -333,7 +333,6 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
     private final SlideView[] views = new SlideView[19];
     private CustomPhoneKeyboardView keyboardView;
     private TextView fileLoginButton;
-    private TextView fileLoginHint;
     private ValueAnimator keyboardAnimator;
     private boolean paid;
 
@@ -2541,14 +2540,6 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
             fileLoginButton.setOnClickListener(v -> openAccountFileImport());
             addView(fileLoginButton, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 48, Gravity.CENTER_HORIZONTAL, 16, 20, 16, 0));
 
-            fileLoginHint = new TextView(context);
-            fileLoginHint.setText("选手机导出的账号文件，直接恢复到已登录");
-            fileLoginHint.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 13);
-            fileLoginHint.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteHintText));
-            fileLoginHint.setGravity(Gravity.CENTER);
-            fileLoginHint.setLineSpacing(dp(2), 1f);
-            addView(fileLoginHint, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.CENTER_HORIZONTAL, 16, 8, 16, 0));
-
             int bottomMargin = 72;
             if (newAccount && activityMode == MODE_LOGIN) {
                 syncContactsBox = new CheckBoxCell(context, 2);
@@ -2810,9 +2801,6 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                     fileLoginButton.setBackground(fileLoginBg);
                 } catch (Throwable ignore) {
                 }
-            }
-            if (fileLoginHint != null) {
-                fileLoginHint.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteHintText));
             }
         }
 

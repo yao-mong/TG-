@@ -24,6 +24,7 @@ import android.widget.Toast;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ApplicationLoader;
 import org.telegram.messenger.GeekgramAccountImport;
+import org.telegram.messenger.GeekgramRestart;
 import org.telegram.messenger.FileLog;
 import org.xmlpull.v1.XmlPullParser;
 
@@ -59,20 +60,6 @@ public class AccountDataImportActivity extends Activity {
         GeekgramUi.Screen screen = GeekgramUi.screen(this, "用账号文件登录", this::finish);
         setContentView(screen.root);
 
-        GeekgramUi.section(screen.content, "说明");
-        LinearLayout info = GeekgramUi.card(this);
-        info.addView(GeekgramUi.note(this,
-                "选账号数据文件导进来，导完会自动重启一次，重启之后直接进已登录状态。\n\n"
-                        + "需要的文件（一般在 /data/data/<包名>/files/ 下）：\n"
-                        + "· tgnet.dat\n"
-                        + "· dc1conf.dat ~ dc5conf.dat\n"
-                        + "· userconfig.xml / userconfigN.xml（在 /data/data/<包名>/shared_prefs/ 下，\n"
-                        + "  多账号时每个账号一份，N 是账号序号）\n\n"
-                        + "也可以直接选一个装着这些文件的 zip 包。\n"
-                        + "一个账号要能直接进去，凭据和配置得成对存在：只导了 tgnet.dat 却没有对应的 "
-                        + "userconfig，重启后那个账号还是未登录状态。"));
-        GeekgramUi.addCard(screen.content, info, 0);
-
         GeekgramUi.section(screen.content, "账号数据");
         LinearLayout files = GeekgramUi.card(this);
         pickValue = GeekgramUi.addAction(files, "选择账号数据文件", "未选", GeekgramUi.accent(), true,
@@ -95,7 +82,13 @@ public class AccountDataImportActivity extends Activity {
 
         GeekgramUi.section(screen.content, "其他");
         LinearLayout others = GeekgramUi.card(this);
-        GeekgramUi.addAction(others, "重启 Geekgram", GeekgramUi.accent(), true, v -> restartApp());
+        GeekgramUi.addAction(others, "热重启（不退出应用）", GeekgramUi.accent(), true, v -> {
+            if (!GeekgramRestart.hot(this)) {
+                Toast.makeText(this, "有一份导入还没生效，得完整重启一次", Toast.LENGTH_SHORT).show();
+                GeekgramRestart.cold(this);
+            }
+        });
+        GeekgramUi.addAction(others, "完整重启（重载账号数据）", GeekgramUi.accent(), false, v -> GeekgramRestart.cold(this));
         GeekgramUi.addAction(others, "导出当前账号数据（zip）", GeekgramUi.accent(), false, v -> {
             try {
                 startActivity(new Intent(this, AccountDataExportActivity.class));
@@ -235,7 +228,7 @@ public class AccountDataImportActivity extends Activity {
             log("数据已暂存。现在立刻重启，重启之后才算真正写进去（这一步不做的话会被旧的登录状态盖回去）。");
             runOnUiThread(() -> {
                 Toast.makeText(this, "导入好了，正在重启…", Toast.LENGTH_SHORT).show();
-                restartApp();
+                GeekgramRestart.cold(AccountDataImportActivity.this);
             });
         }).start();
     }
@@ -417,26 +410,4 @@ public class AccountDataImportActivity extends Activity {
     }
 
 
-    private void restartApp() {
-        // 必须先杀掉进程：UserConfig 在进程启动时就把账号配置读进内存了，
-        // 在同一个进程里 startActivity 读到的还是旧值，等于没重启。
-        try {
-            Context app = getApplicationContext();
-            Intent intent = new Intent(app, LaunchActivity.class);
-            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-            int flags = PendingIntent.FLAG_CANCEL_CURRENT;
-            if (android.os.Build.VERSION.SDK_INT >= 23) {
-                flags |= PendingIntent.FLAG_IMMUTABLE;
-            }
-            PendingIntent pi = PendingIntent.getActivity(app, 7711, intent, flags);
-            AlarmManager am = (AlarmManager) app.getSystemService(Context.ALARM_SERVICE);
-            if (am != null) {
-                am.set(AlarmManager.RTC, System.currentTimeMillis() + 800, pi);
-            }
-        } catch (Throwable e) {
-            FileLog.e(e);
-        }
-        finishAffinity();
-        android.os.Process.killProcess(android.os.Process.myPid());
-    }
 }
