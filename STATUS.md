@@ -304,3 +304,20 @@ versionCode 73149 / versionName 13.2.7 / 包名 com.geekrem.messenger
   `geekgram_revoked_marks`、账号文件登录串仍在
 - APK：output/Geekgram-13.3.10-73299.apk + 安装说明
 - 未在真机运行（沙箱无设备）
+
+## Geekgram 13.3.6 正式版（2026-12-04，v24）
+- 需求：用户要「13.3.6-beta 那版」直接转正式版，其他代码全部不要动，只改应用名和包名
+- 底版：`git checkout d193a61 -- .`（13.3.6-beta / 73239，用户手机上能正常运行的测试版源码）
+- 只改两处：
+  - `gradle.properties`：APP_PACKAGE `com.geekrem.messenger.beta` → `com.geekrem.messenger`；
+    APP_VERSION_CODE 7323 → 7330（输出 73309）；APP_VERSION_NAME `13.3.6-beta` → `13.3.6`
+  - `values/strings.xml`：AppName `Geekgram 测试版` → `Geekgram`
+- 相对 13.3.10 退回的改动：账号槽位 20 → 4（e0513f8 未包含）、启动诊断/安全模式已无
+- 构建：assembleAfatRelease，BUILD SUCCESSFUL 8m20s
+- 验证：包名 com.geekrem.messenger / 73309 / 13.3.6 / label Geekgram / arm64-v8a；
+  资源内「测试版」命中 0；dex 命中「用账号文件登录」、libclashcore；
+  apksigner SHA-256 d221217b…526fd4（同前，可覆盖 13.3.10）
+- 诊断判断：beta 与正式版同为 release+R8 构建，beta 能跑 → 崩溃原因不在 R8；
+  差异只剩包名/旧安装数据/账号槽位，本版为对照实验：只换包名，槽位回到 4
+- APK：output/Geekgram-13.3.6-73309.apk + 安装说明
+- 未在真机运行（沙箱无设备）
