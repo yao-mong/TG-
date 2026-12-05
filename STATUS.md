@@ -461,3 +461,39 @@ versionCode 73149 / versionName 13.2.7 / 包名 com.geekrem.messenger
   「下载并导入」「改云端密码」「admintg.geeksv.cn」；未在真机运行（沙箱无设备）
 - 阻塞：服务器 39.109.101.111 只开公钥登录（Permission denied (publickey)），本平台远程通道只支持密码，
   故后台未上线；需用户设置 root 密码后由我部署，或用户自己执行 install.sh
+
+## 2026-12-05 Geekgram 13.3.20（73409）：资料页两项状态显示修正
+
+用户反馈（截图为自己资料页）：
+  ① 「注册时间」查询成功后，那一行还是显示「未查询」
+  ② 「双向限制」那行不要「已检测，详情点开看」，要直接说有没有双向限制
+
+根因：
+- **注册时间**：`checkCreationDate` 的回调里用 `extractDate(text)` 抽日期，但 `text` 是格式化后的
+  「注册时间：2019 年 3 月 12 日」，而 `P_YMD` 正则 `(20\d{2})[.\-/年](\d{1,2})[.\-/月](\d{1,2})`
+  不接受原文里的空格 → 匹配失败 → `regDateCache` 一直空 → 资料页读不到，只能显示「未查询」
+- **双向限制**：`summarizeSpam` 只认英文结论，中文/新格式回复（如「正常：账号没有被限制」）落到兜底
+  → 返回「已检测，详情点开看」；另外旧解析里 `low.contains("spam")` 会把 SpamBot 欢迎语
+  （含 "Anti-Spam Bot"）误判成受限
+
+改法（都在 `GeekgramBotCheck.java`）：
+- 日期正则允许空格：`(20\d{2})\s*[.\-/年]\s*(\d{1,2})\s*[.\-/月]\s*(\d{1,2})`（P_DMY 同步）
+- `checkCreationDate`：拿到机器人回复的那一刻就把原文累积进 `regRawCache`、算出日期立刻写 `regDateCache`；
+  回调里再用原文兜底抽一次
+- `registerDateText`：缓存没日期就从 `regRawCache` 现抽；有原文但抽不出 → 「未查到」，没查过 → 「未查询」
+- `checkSpamStatus`：开头清旧结论，解析时累积 `spamDetailCache`，用新 `verdictSpam(all)` 判定
+  → 明确无限制「没有双向限制」；明确受限「有双向限制」；给了回复但判不出 → 「未能判断」
+- `verdictSpam`：逐句判定并跳过含 "whether" 的介绍/疑问句，避免欢迎语误判；
+  删掉 `summarizeSpam` / `firstSentence`
+- 详情弹窗内容不变（仍只放两个机器人的原文）
+
+验证：
+- BUILD SUCCESSFUL 21m01s
+- aapt2 badging：com.geekrem.messenger / 73409 / 13.3.20 / label Geekgram / arm64-v8a
+- keytool：SHA256 D2:21:21:7B…52:6F:D4（同前，可覆盖安装）
+- dex 实测：classes.dex 含「有双向限制」「没有双向限制」「未能判断」「未查到」，旧文案「已检测」「详情点开看」= 0 处
+- 判定逻辑用等价正则跑了 8 条 SpamBot 真实文案（无限制 / 受限 / 欢迎语 / whether 疑问句 / 请你确认）
+  + 5 种日期格式，全部判对
+- 未在真机运行（沙箱无设备）
+- 发布：output/Geekgram-13.3.20-73409.apk；仓库 yao-mong/Geekgram-APK Release v13.3.20-73409；
+  云端后台 stable 通道已登记 73409（/api/v1/update/check 实测 hasUpdate:true）

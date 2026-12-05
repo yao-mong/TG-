@@ -98,11 +98,16 @@ public class GeekgramBotCheck {
             return;
         }
         sendToBot(account, BOT_CREATION, String.valueOf(userId), text -> {
-            String date = extractDate(text);
+            // 机器人可能分几条回复，累积起来一起判断，原文也一起留档
+            String all = appendRaw(regRawCache.get(userId), text);
+            regRawCache.put(userId, all);
+            String date = extractDate(all);
             if (date != null) {
-                return "注册时间：" + date + "\n来源：@creationdatebot";
+                // 关键：结果在拿到机器人的那一刻就落进缓存，资料页才读得到
+                regDateCache.put(userId, date);
+                return "注册时间：" + date;
             }
-            String low = text.toLowerCase(Locale.US);
+            String low = all.toLowerCase(Locale.US);
             if (low.contains("can't find") || low.contains("cannot find") || low.contains("not found")
                     || low.contains("invalid") || low.contains("unknown")) {
                 return "没查到这个账号：\n" + text;
@@ -110,11 +115,13 @@ public class GeekgramBotCheck {
             return null;
         }, (ok, text) -> {
             if (ok) {
-                String pure = extractDate(text);
-                if (pure != null) {
+                // 兜底：万一解析器没写进去，这里用原文再抽一次（原文，不是格式化后的文案）
+                String raw = regRawCache.get(userId);
+                String pure = extractDate(raw);
+                if (pure != null && TextUtils.isEmpty(regDateCache.get(userId))) {
                     regDateCache.put(userId, pure);
                 }
-                if (!TextUtils.isEmpty(text)) {
+                if (!TextUtils.isEmpty(text) && TextUtils.isEmpty(raw)) {
                     regRawCache.put(userId, text);
                 }
             }
@@ -124,23 +131,29 @@ public class GeekgramBotCheck {
 
     /** 用 @SpamBot 检测当前登录账号是否被限制（双向：别人能不能给你发消息） */
     public static void checkSpamStatus(final int account, final Callback cb) {
+        spamSummaryCache.remove(account);
+        spamDetailCache.remove(account);
         sendToBot(account, BOT_SPAM, "/start", text -> {
-            String low = text.toLowerCase(Locale.US);
-            if (low.contains("no limits") || low.contains("free as a bird") || low.contains("not limited")) {
-                return "正常：账号没有被限制（@SpamBot 实测）\n\n" + text;
+            String all = appendRaw(spamDetailCache.get(account), text);
+            spamDetailCache.put(account, all);
+            String verdict = verdictSpam(all);
+            if (verdict != null) {
+                spamSummaryCache.put(account, verdict);
+                return verdict + "\n\n" + text;
             }
-            if (low.contains("limited") || low.contains("restriction") || low.contains("restricted")
-                    || low.contains("spam")) {
-                return "受限（@SpamBot 实测）：\n\n" + text;
-            }
-            if (low.contains("confirm") || low.contains("human") || low.contains("captcha")) {
-                return "需要在 @SpamBot 里点一下确认才能继续：\n\n" + text;
-            }
+            // 欢迎语、介绍、让你点确认这些还不是结论，继续等
             return null;
         }, (ok, text) -> {
             if (ok) {
-                spamSummaryCache.put(account, summarizeSpam(text));
-                spamDetailCache.put(account, text);
+                String raw = spamDetailCache.get(account);
+                if (TextUtils.isEmpty(raw) && !TextUtils.isEmpty(text)) {
+                    raw = text;
+                    spamDetailCache.put(account, raw);
+                }
+                String verdict = verdictSpam(raw);
+                // 机器人回了话但给不出结论：如实说没判断出来，别让用户以为没查
+                spamSummaryCache.put(account, verdict != null ? verdict
+                        : (TextUtils.isEmpty(raw) ? "未查询" : "未能判断"));
             }
             cb.onResult(ok, text);
         });
@@ -154,7 +167,14 @@ public class GeekgramBotCheck {
         if (!TextUtils.isEmpty(real)) {
             return real;
         }
-        return "未查询";
+        // 兜底：缓存里没单存日期，就从机器人原文里现抽一次
+        String raw = regRawCache.get(userId);
+        String fromRaw = extractDate(raw);
+        if (!TextUtils.isEmpty(fromRaw)) {
+            regDateCache.put(userId, fromRaw);
+            return fromRaw;
+        }
+        return TextUtils.isEmpty(raw) ? "未查询" : "未查到";
     }
 
     /** @creationdatebot 的回复原文（详情页直接用这个当内容） */
@@ -166,7 +186,7 @@ public class GeekgramBotCheck {
         return !TextUtils.isEmpty(regDateCache.get(userId));
     }
 
-    /** 资料页「双向限制」显示：只认 @SpamBot 的实测结果 */
+    /** 资料页「双向限制」显示：只说有没有限制，详细内容点开看机器人原文 */
     public static String restrictionSummary(int account, TLRPC.User user) {
         String measured = spamSummaryCache.get(account);
         if (!TextUtils.isEmpty(measured)) {
@@ -179,34 +199,57 @@ public class GeekgramBotCheck {
         return spamDetailCache.get(account);
     }
 
-    private static String summarizeSpam(String text) {
-        if (text == null) {
-            return "未知";
+    /** 两条消息累积成一段，机器人分几条回复也不会丢前面那条 */
+    private static String appendRaw(String old, String add) {
+        if (TextUtils.isEmpty(add)) {
+            return old;
         }
-        String low = text.toLowerCase(Locale.US);
-        if (low.contains("no limits") || low.contains("free as a bird") || low.contains("not limited")) {
-            return "正常（SpamBot 实测）";
+        if (TextUtils.isEmpty(old)) {
+            return add;
         }
-        if (low.contains("limited") || low.contains("restriction") || low.contains("restricted")) {
-            String first = firstSentence(text);
-            return first.length() > 40 ? first.substring(0, 40) + "…" : first;
+        if (old.contains(add.trim())) {
+            return old;
         }
-        return "已检测，详情点开看";
+        return old + "\n\n" + add;
     }
 
-    private static String firstSentence(String text) {
-        String t = text.trim().replace('\n', ' ');
-        int idx = t.indexOf('.');
-        if (idx > 5) {
-            return t.substring(0, idx + 1);
+    /** "some phone numbers may trigger" 是 SpamBot 受限回复里的固定说法 */
+    private static final Pattern P_SPAM_LIMITED = Pattern.compile(
+            "(?i)(account (is|was|has been|will be|is now|has now been) (temporarily |permanently )?limited"
+                    + "|you (are|were|have been|will be) (now )?(temporarily |permanently )?limited"
+                    + "|limited (your account|considerably)"
+                    + "|some phone numbers may trigger"
+                    + "|(account|you)( is| are| has been| were)? restricted"
+                    + "|your account (is|was|has been) restricted)");
+
+    /** 只看 @SpamBot 的话给结论：有双向限制 / 没有双向限制 / null（还不是结论） */
+    private static String verdictSpam(String text) {
+        if (TextUtils.isEmpty(text)) {
+            return null;
         }
-        return t;
+        String low = text.toLowerCase(Locale.US);
+        if (low.contains("no limits") || low.contains("free as a bird")
+                || low.contains("not limited") || low.contains("no restrictions")) {
+            return "没有双向限制";
+        }
+        // 逐句看，跳过「whether your account is limited」这种疑问/介绍句，避免把欢迎语当结论
+        for (String s : low.split("(?<=[.!?\\n])")) {
+            if (s.contains("whether")) {
+                continue;
+            }
+            if (P_SPAM_LIMITED.matcher(s).find()) {
+                return "有双向限制";
+            }
+        }
+        return null;
     }
 
     /* ------------------------------------------------------------ 日期解析 */
 
-    private static final Pattern P_YMD = Pattern.compile("(20\\d{2})[.\\-/年](\\d{1,2})[.\\-/月](\\d{1,2})");
-    private static final Pattern P_DMY = Pattern.compile("(\\d{1,2})[.\\-/](\\d{1,2})[.\\-/](20\\d{2})");
+    private static final Pattern P_YMD = Pattern.compile(
+            "(20\\d{2})\\s*[.\\-/年]\\s*(\\d{1,2})\\s*[.\\-/月]\\s*(\\d{1,2})");
+    private static final Pattern P_DMY = Pattern.compile(
+            "(\\d{1,2})\\s*[.\\-/]\\s*(\\d{1,2})\\s*[.\\-/]\\s*(20\\d{2})");
     private static final Pattern P_EN1 = Pattern.compile(
             "(?i)(\\d{1,2})\\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\\.?,?\\s+(20\\d{2})");
     private static final Pattern P_EN2 = Pattern.compile(
