@@ -187,11 +187,23 @@ public class GeekgramCloud {
 
     // ------------------------------------------------------------ 账号接口
 
-    public static Result register(String email, String password) {
+    /** 发送邮箱验证码（register 注册 / reset 重置密码） */
+    public static Result sendCode(String email, String purpose) {
+        JSONObject body = new JSONObject();
+        try {
+            body.put("email", email);
+            body.put("purpose", TextUtils.isEmpty(purpose) ? "register" : purpose);
+        } catch (Throwable ignore) {
+        }
+        return call("POST", "/api/auth/send-code", body, null, null, null, null);
+    }
+
+    public static Result register(String email, String password, String code) {
         JSONObject body = new JSONObject();
         try {
             body.put("email", email);
             body.put("password", password);
+            body.put("code", code);
         } catch (Throwable ignore) {
         }
         Result r = call("POST", "/api/auth/register", body, null, null, null, null);
@@ -215,6 +227,22 @@ public class GeekgramCloud {
         return r;
     }
 
+
+    /** 忘记密码：邮箱验证码 + 新密码，成功后直接登录 */
+    public static Result resetPassword(String email, String code, String password) {
+        JSONObject body = new JSONObject();
+        try {
+            body.put("email", email);
+            body.put("code", code);
+            body.put("password", password);
+        } catch (Throwable ignore) {
+        }
+        Result r = call("POST", "/api/auth/reset", body, null, null, null, null);
+        if (r.ok && r.data != null) {
+            saveSession(r.data.optString("token"), r.data.optString("email"), r.data.optString("createdAt"));
+        }
+        return r;
+    }
 
     public static Result changePassword(String password) {
         JSONObject body = new JSONObject();

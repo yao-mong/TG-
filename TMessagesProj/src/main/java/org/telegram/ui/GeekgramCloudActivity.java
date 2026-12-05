@@ -177,24 +177,11 @@ public class GeekgramCloudActivity extends BaseFragment {
         if (getParentActivity() == null) {
             return;
         }
-        final Context ctx = getParentActivity();
-        LinearLayout box = new LinearLayout(ctx);
-        box.setOrientation(LinearLayout.VERTICAL);
-        final EditTextBoldCursor email = field(ctx, "邮箱", InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS);
-        final EditTextBoldCursor password = field(ctx, "密码（至少 6 位）", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
-        box.addView(email, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 44, 24, 12, 24, 0));
-        box.addView(password, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 44, 24, 6, 24, 0));
-
-        AlertDialog.Builder b = new AlertDialog.Builder(ctx);
-        b.setTitle(GeekgramCloud.isLoggedIn() ? "切换云端账号" : "云端备份账号");
-        b.setMessage("用邮箱注册一个账号，账号文件就存在你自己的云端，换手机登录同一个邮箱取回。");
-        b.setView(box);
-        b.setPositiveButton("登录", (d, w) -> doAuth(email.getText().toString().trim(),
-                password.getText().toString(), false));
-        b.setNeutralButton("注册", (d, w) -> doAuth(email.getText().toString().trim(),
-                password.getText().toString(), true));
-        b.setNegativeButton("取消", null);
-        showDialog(b.create());
+        // 登录 / 注册（注册要邮箱验证码），成功后刷新列表
+        GeekgramCloudAuth.show(getParentActivity(), () -> {
+            updateItems(true);
+            loadList(false);
+        });
     }
 
     private void showPasswordDialog() {
@@ -244,32 +231,6 @@ public class GeekgramCloudActivity extends BaseFragment {
         f.setCursorSize(AndroidUtilities.dp(20));
         f.setCursorWidth(1.5f);
         return f;
-    }
-
-    private void doAuth(String email, String password, boolean register) {
-        if (TextUtils.isEmpty(email) || TextUtils.isEmpty(password)) {
-            toast("邮箱和密码都要填");
-            return;
-        }
-        statusLine = register ? "正在注册…" : "正在登录…";
-        updateItems(true);
-        new Thread(() -> {
-            final GeekgramCloud.Result r = register
-                    ? GeekgramCloud.register(email, password)
-                    : GeekgramCloud.login(email, password);
-            AndroidUtilities.runOnUIThread(() -> {
-                if (!r.ok) {
-                    statusLine = "";
-                    updateItems(true);
-                    toast((register ? "注册失败：" : "登录失败：") + r.error);
-                    return;
-                }
-                statusLine = "";
-                toast(register ? "注册好了，账号已经登录" : "登录成功");
-                updateItems(true);
-                loadList(false);
-            });
-        }, "gk-cloud-auth").start();
     }
 
     private void loadList(boolean toastResult) {

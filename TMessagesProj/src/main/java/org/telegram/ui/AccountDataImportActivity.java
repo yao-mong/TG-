@@ -23,9 +23,13 @@ import android.widget.Toast;
 
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ApplicationLoader;
+import org.json.JSONObject;
 import org.telegram.messenger.GeekgramAccountImport;
+import org.telegram.messenger.GeekgramBackupZip;
+import org.telegram.messenger.GeekgramCloud;
 import org.telegram.messenger.GeekgramRestart;
 import org.telegram.messenger.FileLog;
+import org.telegram.ui.ActionBar.AlertDialog;
 import org.xmlpull.v1.XmlPullParser;
 
 import java.io.ByteArrayOutputStream;
@@ -51,6 +55,7 @@ public class AccountDataImportActivity extends Activity {
     private TextView pickedView;
     private TextView logView;
     private TextView pickValue;
+    private TextView cloudValue;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -67,6 +72,13 @@ public class AccountDataImportActivity extends Activity {
         pickedView = GeekgramUi.note(this, "还没选文件");
         files.addView(pickedView);
         GeekgramUi.addCard(screen.content, files, 0);
+
+        GeekgramUi.section(screen.content, "云端账号");
+        LinearLayout cloud = GeekgramUi.card(this);
+        cloudValue = GeekgramUi.addAction(cloud, "从云端账号取回", cloudLabel(),
+                GeekgramUi.accent(), true, v -> cloudFetch());
+        cloud.addView(GeekgramUi.note(this, "登录你存账号文件时用的邮箱，直接取回那份备份"));
+        GeekgramUi.addCard(screen.content, cloud, 0);
 
         TextView doImport = GeekgramUi.primaryButton(this, "开始导入", v -> runImport());
         LinearLayout.LayoutParams importParams = new LinearLayout.LayoutParams(
@@ -95,6 +107,93 @@ public class AccountDataImportActivity extends Activity {
             }
         });
         GeekgramUi.addCard(screen.content, others, 0);
+    }
+
+    // ------------------------------------------------------------ 云端取回
+
+    private String cloudLabel() {
+        return GeekgramCloud.isLoggedIn() ? GeekgramCloud.getEmail() : "未登录";
+    }
+
+    private void cloudFetch() {
+        if (!GeekgramCloud.isLoggedIn()) {
+            GeekgramCloudAuth.show(this, this::cloudFetch);
+            return;
+        }
+        Toast.makeText(this, "正在读取云端备份…", Toast.LENGTH_SHORT).show();
+        new Thread(() -> {
+            final GeekgramCloud.Result r = GeekgramCloud.list();
+            runOnUiThread(() -> {
+                if (cloudValue != null) {
+                    cloudValue.setText(cloudLabel());
+                }
+                if (!r.ok) {
+                    Toast.makeText(this, "读取失败：" + (r.error == null ? "" : r.error),
+                            Toast.LENGTH_LONG).show();
+                    return;
+                }
+                ArrayList<JSONObject> files = GeekgramCloud.toList(
+                        r.data == null ? null : r.data.optJSONArray("files"));
+                if (files.isEmpty()) {
+                    Toast.makeText(this, "云端还没有备份：先在旧手机上「设置 → Geekgram → 云端备份」上传一份",
+                            Toast.LENGTH_LONG).show();
+                    return;
+                }
+                CharSequence[] names = new CharSequence[files.size()];
+                for (int a = 0; a < files.size(); a++) {
+                    JSONObject o = files.get(a);
+                    names[a] = o.optString("name", "备份") + "  ·  "
+                            + GeekgramCloud.readableSize(o.optLong("size"));
+                }
+                new AlertDialog.Builder(this)
+                        .setTitle("云端备份")
+                        .setItems(names, (d, which) -> downloadAndImport(files.get(which)))
+                        .setNegativeButton("取消", null)
+                        .show();
+            });
+        }, "gk-import-cloud").start();
+    }
+
+    private void downloadAndImport(final JSONObject obj) {
+        final String id = obj.optString("id");
+        final String name = obj.optString("name", "备份");
+        logView.setText("");
+        log("正在下载：" + name);
+        new Thread(() -> {
+            try {
+                File cache = new File(getCacheDir(), "gk-cloud");
+                if (!cache.exists()) {
+                    cache.mkdirs();
+                }
+                File zip = new File(cache, "cloud-" + id + ".zip");
+                GeekgramCloud.Result r = GeekgramCloud.download(id, zip);
+                if (!r.ok) {
+                    log("下载失败：" + (r.error == null ? "" : r.error));
+                    return;
+                }
+                log("下载完成，开始导入…");
+                GeekgramAccountImport.begin();
+                ArrayList<String> lines = new ArrayList<>();
+                int[] res = GeekgramBackupZip.importZip(zip, lines);
+                for (String line : lines) {
+                    log(line);
+                }
+                log("—— 完成：数据文件 " + res[0] + " 个，账号配置 " + res[1] + " 份");
+                if (res[0] + res[1] == 0) {
+                    log("这份备份里没有可用的账号文件");
+                    return;
+                }
+                if (!GeekgramAccountImport.commit()) {
+                    log("暂存失败，换个存储位置再试。");
+                    return;
+                }
+                log("数据已暂存，正在重启…");
+                runOnUiThread(() -> GeekgramRestart.cold(AccountDataImportActivity.this));
+            } catch (Throwable e) {
+                FileLog.e(e);
+                log("出错：" + (e.getMessage() == null ? "未知错误" : e.getMessage()));
+            }
+        }, "gk-import-cloud-dl").start();
     }
 
     private void pickFiles() {

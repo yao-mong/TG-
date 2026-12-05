@@ -771,7 +771,11 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
     @Override
     protected void onLayout(boolean changed, int left, int top, int right, int bottom) {
         final int actionBarHeight = ActionBar.getCurrentActionBarHeight();
-        final int viewTop = (actionBarHeight - avatarImageView.getMeasuredHeight() - 2) / 2 + (occupyStatusBar ? AndroidUtilities.statusBarHeight : 0);
+        // Geekgram: 顶栏内容整体下移了状态栏 + 呼吸空间，头像这一层必须跟着下移同样的量，否则会比用户名偏上
+        final int topExtra = occupyStatusBar
+                ? AndroidUtilities.statusBarHeight + AndroidUtilities.dp(ActionBar.GEEKGRAM_STATUS_BAR_GAP_DP)
+                : 0;
+        final int viewTop = (actionBarHeight - avatarImageView.getMeasuredHeight() - 2) / 2 + topExtra;
         final int subtitleTop = viewTop + dp(glassMode ? 23.66f : 24);
 
         avatarImageView.layout(1 + leftPadding, 1 + viewTop, 1 + leftPadding + avatarImageView.getMeasuredWidth(), 1 + viewTop + avatarImageView.getMeasuredHeight());
