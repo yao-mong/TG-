@@ -10809,32 +10809,72 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         return chatId != 0;
     }
 
-    /** 注册时间 / 双向限制 详情（顺带支持重新向服务器拉一次资料） */
+    /** 注册时间 / 双向限制 详情：真接 @creationdatebot 与 @SpamBot 检测 */
     private void showGeekgramAccountCheck(boolean twoWay) {
         if (getParentActivity() == null) {
             return;
         }
         TLRPC.User u = getMessagesController().getUser(userId);
         StringBuilder sb = new StringBuilder();
-        sb.append("账号 ID：").append(userId).append('\n');
-        sb.append("注册时间（估算）：").append(org.telegram.messenger.GeekgramAccountCheck.registerDateEstimate(userId)).append("\n\n");
-        sb.append(org.telegram.messenger.GeekgramAccountCheck.restrictionDetail(u));
+        sb.append("账号 ID：").append(userId).append("\n\n");
+        if (twoWay) {
+            sb.append("当前状态：")
+                    .append(org.telegram.messenger.GeekgramBotCheck.restrictionSummary(currentAccount, u))
+                    .append("\n\n");
+            String detail = org.telegram.messenger.GeekgramBotCheck.spamDetail(currentAccount);
+            if (!android.text.TextUtils.isEmpty(detail)) {
+                sb.append(detail).append("\n\n");
+            }
+            sb.append("说明：@SpamBot 查的是你当前登录的这个账号（别人能不能给你发消息 / 有没有被限流）。");
+        } else {
+            sb.append("注册时间：")
+                    .append(org.telegram.messenger.GeekgramBotCheck.registerDateText(userId))
+                    .append("\n\n");
+            sb.append(org.telegram.messenger.GeekgramBotCheck.restrictionDetail(u));
+            sb.append("\n注册时间用 @creationdatebot 查（发账号 ID 给它）；双向限制用 @SpamBot 查。");
+        }
         AlertDialog.Builder b = new AlertDialog.Builder(getParentActivity());
-        b.setTitle(twoWay ? "双向限制检测" : "注册时间 / 双向限制");
+        b.setTitle(twoWay ? "双向限制检测" : "注册时间");
         b.setMessage(sb.toString());
-        b.setPositiveButton("重新检测", (d, w) -> {
-            org.telegram.messenger.GeekgramAccountCheck.refresh(currentAccount, userId, () -> {
+        b.setPositiveButton(twoWay ? "用 @SpamBot 检测" : "用 @creationdatebot 查", (d, w) -> {
+            if (getParentActivity() == null) {
+                return;
+            }
+            android.widget.Toast.makeText(getParentActivity(),
+                    twoWay ? "正在向 @SpamBot 查询…" : "正在向 @creationdatebot 查询…",
+                    android.widget.Toast.LENGTH_SHORT).show();
+            org.telegram.messenger.GeekgramBotCheck.Callback cb = (ok, text) -> {
+                if (getParentActivity() == null) {
+                    return;
+                }
                 if (listAdapter != null) {
                     listAdapter.notifyItemChanged(twoWay ? twoWayRow : regDateRow);
                 }
-                if (getParentActivity() != null) {
-                    TLRPC.User fresh = getMessagesController().getUser(userId);
-                    android.widget.Toast.makeText(getParentActivity(),
-                            "限制状态：" + org.telegram.messenger.GeekgramAccountCheck.restrictionSummary(fresh),
-                            android.widget.Toast.LENGTH_LONG).show();
-                }
-            });
+                new AlertDialog.Builder(getParentActivity())
+                        .setTitle(ok ? "检测结果" : "没查成")
+                        .setMessage(text)
+                        .setPositiveButton("重新检测", (dd, ww) -> showGeekgramAccountCheck(twoWay))
+                        .setNegativeButton(LocaleController.getString(R.string.Close), null)
+                        .show();
+            };
+            if (twoWay) {
+                org.telegram.messenger.GeekgramBotCheck.checkSpamStatus(currentAccount, cb);
+            } else {
+                org.telegram.messenger.GeekgramBotCheck.checkCreationDate(currentAccount, userId, cb);
+            }
         });
+        b.setNeutralButton("刷新资料", (d, w) ->
+                org.telegram.messenger.GeekgramBotCheck.refresh(currentAccount, userId, () -> {
+                    if (listAdapter != null) {
+                        listAdapter.notifyItemChanged(twoWay ? twoWayRow : regDateRow);
+                    }
+                    if (getParentActivity() != null) {
+                        TLRPC.User fresh = getMessagesController().getUser(userId);
+                        android.widget.Toast.makeText(getParentActivity(),
+                                "服务器标记：" + org.telegram.messenger.GeekgramBotCheck.restrictionSummary(currentAccount, fresh),
+                                android.widget.Toast.LENGTH_LONG).show();
+                    }
+                }));
         b.setNegativeButton(LocaleController.getString(R.string.Close), null);
         showDialog(b.create());
     }
@@ -13733,12 +13773,12 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                         );
                     } else if (position == regDateRow) {
                         detailCell.setTextAndValue(
-                                org.telegram.messenger.GeekgramAccountCheck.registerDateEstimate(userId),
+                                org.telegram.messenger.GeekgramBotCheck.registerDateText(userId),
                                 "注册时间", true);
                     } else if (position == twoWayRow) {
                         TLRPC.User u = getMessagesController().getUser(userId);
                         detailCell.setTextAndValue(
-                                org.telegram.messenger.GeekgramAccountCheck.restrictionSummary(u),
+                                org.telegram.messenger.GeekgramBotCheck.restrictionSummary(currentAccount, u),
                                 "双向限制", true);
                     } else if (position == usernameRow) {
                         String username = null;
