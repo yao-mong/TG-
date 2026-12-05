@@ -32,6 +32,8 @@ public class GeekgramBotCheck {
 
     /** userId -> "2019 年 3 月 12 日" */
     private static final HashMap<Long, String> regDateCache = new HashMap<>();
+    /** userId -> @creationdatebot 原文 */
+    private static final HashMap<Long, String> regRawCache = new HashMap<>();
     /** account -> SpamBot 摘要 */
     private static final HashMap<Integer, String> spamSummaryCache = new HashMap<>();
     /** account -> SpamBot 原文 */
@@ -112,6 +114,9 @@ public class GeekgramBotCheck {
                 if (pure != null) {
                     regDateCache.put(userId, pure);
                 }
+                if (!TextUtils.isEmpty(text)) {
+                    regRawCache.put(userId, text);
+                }
             }
             cb.onResult(ok, text);
         });
@@ -143,26 +148,31 @@ public class GeekgramBotCheck {
 
     /* ------------------------------------------------------------- 展示用 */
 
-    /** 资料页「注册时间」显示：有实测结果用真实的，否则用估算 */
+    /** 资料页「注册时间」显示：只认 @creationdatebot 的实测结果 */
     public static String registerDateText(long userId) {
         String real = regDateCache.get(userId);
         if (!TextUtils.isEmpty(real)) {
             return real;
         }
-        return registerDateEstimate(userId);
+        return "未查询";
+    }
+
+    /** @creationdatebot 的回复原文（详情页直接用这个当内容） */
+    public static String regRaw(long userId) {
+        return regRawCache.get(userId);
     }
 
     public static boolean hasRealRegDate(long userId) {
         return !TextUtils.isEmpty(regDateCache.get(userId));
     }
 
-    /** 资料页「双向限制」显示：优先 SpamBot 实测结果 */
+    /** 资料页「双向限制」显示：只认 @SpamBot 的实测结果 */
     public static String restrictionSummary(int account, TLRPC.User user) {
         String measured = spamSummaryCache.get(account);
         if (!TextUtils.isEmpty(measured)) {
             return measured;
         }
-        return restrictionSummary(user);
+        return "未查询";
     }
 
     public static String spamDetail(int account) {

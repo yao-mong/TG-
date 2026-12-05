@@ -632,6 +632,8 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
     private int bioRow;
     private int regDateRow;
     private int twoWayRow;
+    private String geekgramRegError;
+    private String geekgramSpamError;
     private int phoneSuggestionSectionRow;
     private int graceSuggestionRow;
     private int graceSuggestionSectionRow;
@@ -10809,55 +10811,48 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         return chatId != 0;
     }
 
-    /** 注册时间 / 双向限制 详情：真接 @creationdatebot 与 @SpamBot 检测 */
+    /** 检测详情：内容只用两个机器人的实际返回，按钮「查询」+「关闭」 */
     private void showGeekgramAccountCheck(boolean twoWay) {
-        showGeekgramAccountCheck(twoWay, null);
-    }
-
-    private void showGeekgramAccountCheck(final boolean twoWay, final String lastResult) {
         if (getParentActivity() == null) {
             return;
         }
-        TLRPC.User u = getMessagesController().getUser(userId);
+        final String raw = twoWay
+                ? org.telegram.messenger.GeekgramBotCheck.spamDetail(currentAccount)
+                : org.telegram.messenger.GeekgramBotCheck.regRaw(userId);
+        final String err = twoWay ? geekgramSpamError : geekgramRegError;
+
         StringBuilder sb = new StringBuilder();
         sb.append("账号 ID：").append(userId).append("\n\n");
-        if (twoWay) {
-            sb.append("当前状态：")
-                    .append(org.telegram.messenger.GeekgramBotCheck.restrictionSummary(currentAccount, u))
-                    .append("\n\n");
-            String detail = org.telegram.messenger.GeekgramBotCheck.spamDetail(currentAccount);
-            if (!android.text.TextUtils.isEmpty(detail)) {
-                sb.append(detail).append("\n\n");
-            }
-            sb.append("用 @SpamBot 查当前登录的账号。");
+        if (!android.text.TextUtils.isEmpty(raw)) {
+            sb.append(raw.trim());
+        } else if (!android.text.TextUtils.isEmpty(err)) {
+            sb.append(err.trim());
         } else {
-            sb.append("注册时间：")
-                    .append(org.telegram.messenger.GeekgramBotCheck.registerDateText(userId))
-                    .append("\n\n");
-            sb.append(org.telegram.messenger.GeekgramBotCheck.restrictionDetail(u));
-            sb.append("用 @creationdatebot 查。");
+            sb.append("还没查询过。");
         }
-        if (!android.text.TextUtils.isEmpty(lastResult)) {
-            sb.append("\n\n────────\n").append(lastResult);
-        }
+
         AlertDialog.Builder b = new AlertDialog.Builder(getParentActivity());
-        b.setTitle(twoWay ? "双向限制检测" : "注册时间");
+        b.setTitle(twoWay ? "双向限制" : "注册时间");
         b.setMessage(sb.toString());
         b.setPositiveButton("查询", (d, w) -> {
             if (getParentActivity() == null) {
                 return;
             }
-            android.widget.Toast.makeText(getParentActivity(),
-                    twoWay ? "正在向 @SpamBot 查询…" : "正在向 @creationdatebot 查询…",
+            android.widget.Toast.makeText(getParentActivity(), "正在查询…",
                     android.widget.Toast.LENGTH_SHORT).show();
             org.telegram.messenger.GeekgramBotCheck.Callback cb = (ok, text) -> {
                 if (getParentActivity() == null) {
                     return;
                 }
+                if (twoWay) {
+                    geekgramSpamError = ok ? null : text;
+                } else {
+                    geekgramRegError = ok ? null : text;
+                }
                 if (listAdapter != null) {
                     listAdapter.notifyItemChanged(twoWay ? twoWayRow : regDateRow);
                 }
-                showGeekgramAccountCheck(twoWay, text);
+                showGeekgramAccountCheck(twoWay);
             };
             if (twoWay) {
                 org.telegram.messenger.GeekgramBotCheck.checkSpamStatus(currentAccount, cb);
@@ -10865,6 +10860,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 org.telegram.messenger.GeekgramBotCheck.checkCreationDate(currentAccount, userId, cb);
             }
         });
+        b.setNegativeButton("关闭", null);
         showDialog(b.create());
     }
 
