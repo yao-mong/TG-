@@ -58,7 +58,7 @@ public class GeekgramCloudAuthActivity extends Activity {
     private EditTextBoldCursor passwordField;
     private EditTextBoldCursor codeField;
     private TextView sendButton;
-    private LinearLayout submitButton;
+    private TextView submitButton;
     private boolean busy;
 
     @Override
