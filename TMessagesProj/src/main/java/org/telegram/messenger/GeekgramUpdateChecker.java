@@ -30,8 +30,11 @@ import java.util.Locale;
 
 public class GeekgramUpdateChecker {
 
-    /** 云更新后台地址;换服务器只改这一行 */
-    public static String DEFAULT_BASE = "https://geekgram-update.pages.dev";
+    /** 云更新后台地址（自有服务器 + 域名） */
+    public static String DEFAULT_BASE = "https://admintg.geeksv.cn";
+
+    /** 备用地址：自有服务器还没上线/临时抽风时，退回旧的云端后台 */
+    public static String FALLBACK_BASE = "https://geekgram-update.pages.dev";
 
     private static final String PREF_BASE = "geekgram_update_base";
     private static final String PREF_LAST = "geekgram_update_last";
@@ -95,6 +98,16 @@ public class GeekgramUpdateChecker {
             }
         }
         prefs().edit().putString(PREF_BASE, url).apply();
+    }
+
+    /** 依次尝试的服务器地址：自有服务器 → 旧云端后台 */
+    public static String[] candidateBases() {
+        final String a = getBaseUrl();
+        final String b = FALLBACK_BASE;
+        if (TextUtils.isEmpty(b) || b.equals(a)) {
+            return new String[]{a};
+        }
+        return new String[]{a, b};
     }
 
     public static boolean isConfigured() {
@@ -260,7 +273,21 @@ public class GeekgramUpdateChecker {
     }
 
     private static Info request() throws Exception {
-        final String base = getBaseUrl();
+        try {
+            return requestFrom(getBaseUrl());
+        } catch (Throwable first) {
+            final String fb = FALLBACK_BASE;
+            if (!TextUtils.isEmpty(fb) && !fb.equals(getBaseUrl())) {
+                try {
+                    return requestFrom(fb);
+                } catch (Throwable ignore) {
+                }
+            }
+            throw first instanceof Exception ? (Exception) first : new Exception(first.getMessage());
+        }
+    }
+
+    private static Info requestFrom(final String base) throws Exception {
         final StringBuilder sb = new StringBuilder(base);
         sb.append("/api/v1/update/check?app=").append(URLEncoder.encode(ApplicationLoader.applicationContext.getPackageName(), "UTF-8"));
         sb.append("&versionCode=").append(getVersionCode());
@@ -421,7 +448,8 @@ public class GeekgramUpdateChecker {
             if (!force) {
                 clearForcePending();
             }
-            String link = TextUtils.isEmpty(info.url) ? info.mirror : info.url;
+            // 后台配了国内镜像就优先走镜像（直连 GitHub 常常超时）
+            String link = !TextUtils.isEmpty(info.mirror) ? info.mirror : info.url;
             try {
                 Browser.openUrl(activity, link);
             } catch (Throwable ignore) {

@@ -139,7 +139,18 @@ public class GeekgramAnnounce {
     }
 
     private static ArrayList<Item> request() throws Exception {
-        final String base = GeekgramUpdateChecker.getBaseUrl();
+        Exception last = null;
+        for (String base : GeekgramUpdateChecker.candidateBases()) {
+            try {
+                return requestFrom(base);
+            } catch (Throwable e) {
+                last = e instanceof Exception ? (Exception) e : new Exception(e.getMessage());
+            }
+        }
+        throw last == null ? new Exception("网络不可用") : last;
+    }
+
+    private static ArrayList<Item> requestFrom(final String base) throws Exception {
         StringBuilder sb = new StringBuilder(base);
         sb.append("/api/v1/announce?app=")
                 .append(URLEncoder.encode(ApplicationLoader.applicationContext.getPackageName(), "UTF-8"));

@@ -114,9 +114,17 @@ public class GeekgramHeartbeat {
 
     /** 同步发送（接收器里用），返回是否成功 */
     public static boolean sendSync(Context context) {
+        for (String base : GeekgramUpdateChecker.candidateBases()) {
+            if (sendSyncTo(context, base)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static boolean sendSyncTo(Context context, final String base) {
         HttpURLConnection c = null;
         try {
-            final String base = GeekgramUpdateChecker.getBaseUrl();
             if (TextUtils.isEmpty(base)) {
                 return false;
             }

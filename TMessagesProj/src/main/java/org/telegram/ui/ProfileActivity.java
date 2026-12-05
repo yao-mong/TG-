@@ -630,6 +630,8 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
     public int birthdayRow;
     private int setUsernameRow;
     private int bioRow;
+    private int regDateRow;
+    private int twoWayRow;
     private int phoneSuggestionSectionRow;
     private int graceSuggestionRow;
     private int graceSuggestionSectionRow;
@@ -4561,6 +4563,8 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 presentFragment(new ChangeUsernameActivity());
             } else if (position == bioRow) {
                 presentFragment(new UserInfoActivity());
+            } else if (position == regDateRow || position == twoWayRow) {
+                showGeekgramAccountCheck(position == twoWayRow);
             } else if (position == numberRow) {
                 presentFragment(new ActionIntroActivity(ActionIntroActivity.ACTION_TYPE_CHANGE_PHONE_NUMBER));
             } else if (position == setAvatarRow) {
@@ -10805,6 +10809,36 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         return chatId != 0;
     }
 
+    /** 注册时间 / 双向限制 详情（顺带支持重新向服务器拉一次资料） */
+    private void showGeekgramAccountCheck(boolean twoWay) {
+        if (getParentActivity() == null) {
+            return;
+        }
+        TLRPC.User u = getMessagesController().getUser(userId);
+        StringBuilder sb = new StringBuilder();
+        sb.append("账号 ID：").append(userId).append('\n');
+        sb.append("注册时间（估算）：").append(org.telegram.messenger.GeekgramAccountCheck.registerDateEstimate(userId)).append("\n\n");
+        sb.append(org.telegram.messenger.GeekgramAccountCheck.restrictionDetail(u));
+        AlertDialog.Builder b = new AlertDialog.Builder(getParentActivity());
+        b.setTitle(twoWay ? "双向限制检测" : "注册时间 / 双向限制");
+        b.setMessage(sb.toString());
+        b.setPositiveButton("重新检测", (d, w) -> {
+            org.telegram.messenger.GeekgramAccountCheck.refresh(currentAccount, userId, () -> {
+                if (listAdapter != null) {
+                    listAdapter.notifyItemChanged(twoWay ? twoWayRow : regDateRow);
+                }
+                if (getParentActivity() != null) {
+                    TLRPC.User fresh = getMessagesController().getUser(userId);
+                    android.widget.Toast.makeText(getParentActivity(),
+                            "限制状态：" + org.telegram.messenger.GeekgramAccountCheck.restrictionSummary(fresh),
+                            android.widget.Toast.LENGTH_LONG).show();
+                }
+            });
+        });
+        b.setNegativeButton(LocaleController.getString(R.string.Close), null);
+        showDialog(b.create());
+    }
+
     private void updateRowsIds() {
         updateNotifications(false);
 
@@ -10820,6 +10854,8 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         birthdayRow = -1;
         setUsernameRow = -1;
         bioRow = -1;
+        regDateRow = -1;
+        twoWayRow = -1;
         channelRow = -1;
         channelDividerRow = -1;
         phoneSuggestionSectionRow = -1;
@@ -10987,6 +11023,8 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 numberRow = rowCount++;
                 setUsernameRow = rowCount++;
                 bioRow = rowCount++;
+                regDateRow = rowCount++;
+                twoWayRow = rowCount++;
 
                 settingsSectionRow = rowCount++;
 
@@ -11077,6 +11115,10 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 }
                 if (user != null && username != null) {
                     usernameRow = rowCount++;
+                }
+                if (user != null) {
+                    regDateRow = rowCount++;
+                    twoWayRow = rowCount++;
                 }
                 if (userInfo != null) {
                     if (userInfo.birthday != null) {
@@ -13689,6 +13731,15 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                             getString(R.string.ProfileNotesInfo),
                             false
                         );
+                    } else if (position == regDateRow) {
+                        detailCell.setTextAndValue(
+                                org.telegram.messenger.GeekgramAccountCheck.registerDateEstimate(userId),
+                                "注册时间", true);
+                    } else if (position == twoWayRow) {
+                        TLRPC.User u = getMessagesController().getUser(userId);
+                        detailCell.setTextAndValue(
+                                org.telegram.messenger.GeekgramAccountCheck.restrictionSummary(u),
+                                "双向限制", true);
                     } else if (position == usernameRow) {
                         String username = null;
                         CharSequence text;
@@ -14453,6 +14504,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 int position = holder.getAdapterPosition();
                 return position == notificationRow || position == numberRow || position == privacyRow ||
                         position == languageRow || position == setUsernameRow || position == bioRow ||
+                        position == regDateRow || position == twoWayRow ||
                         position == versionRow || position == dataRow || position == chatRow ||
                         position == questionRow || position == devicesRow || position == filtersRow || position == stickersRow ||
                         position == faqRow || position == policyRow || position == sendLogsRow || position == sendLastLogsRow ||
@@ -14487,7 +14539,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             if (position == infoHeaderRow || position == membersHeaderRow || position == settingsSectionRow2 ||
                     position == numberSectionRow || position == helpHeaderRow || position == debugHeaderRow || position == botPermissionsHeader) {
                 return VIEW_TYPE_HEADER;
-            } else if (position == phoneRow || position == locationRow || position == numberRow || position == birthdayRow) {
+            } else if (position == phoneRow || position == locationRow || position == numberRow || position == birthdayRow || position == regDateRow || position == twoWayRow) {
                 return VIEW_TYPE_TEXT_DETAIL;
             } else if (position == usernameRow || position == setUsernameRow) {
                 return VIEW_TYPE_TEXT_DETAIL_MULTILINE;
@@ -15771,6 +15823,8 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             put(++pointer, numberRow, sparseIntArray);
             put(++pointer, setUsernameRow, sparseIntArray);
             put(++pointer, bioRow, sparseIntArray);
+            put(++pointer, regDateRow, sparseIntArray);
+            put(++pointer, twoWayRow, sparseIntArray);
             put(++pointer, phoneSuggestionRow, sparseIntArray);
             put(++pointer, phoneSuggestionSectionRow, sparseIntArray);
             put(++pointer, passwordSuggestionRow, sparseIntArray);

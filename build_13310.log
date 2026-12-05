@@ -1,0 +1,730 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.13/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :buildSrc:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :buildSrc:pluginDescriptors
+> Task :buildSrc:processResources
+
+> Task :buildSrc:compileKotlin
+e: The daemon has terminated unexpectedly on startup attempt #1 with error code: 0. The daemon process output:
+    1. Kotlin compile daemon is ready
+w: file:///var/deepbot/sessions/7089345671/ws/geekrem-13/buildSrc/src/main/kotlin/com/example/GenerateSchemeTask.kt:68:13 Variable 'tlSchemaFilter' is never used
+w: file:///var/deepbot/sessions/7089345671/ws/geekrem-13/buildSrc/src/main/kotlin/com/example/GenerateSchemeTask.kt:77:13 Variable 'totalHistory' is never used
+w: file:///var/deepbot/sessions/7089345671/ws/geekrem-13/buildSrc/src/main/kotlin/com/example/GenerateSchemeTask.kt:112:13 Variable 'enumTypes' is never used
+w: file:///var/deepbot/sessions/7089345671/ws/geekrem-13/buildSrc/src/main/kotlin/com/example/GenerateSchemeTask.kt:118:13 Variable 'schemaAllIds' is never used
+w: file:///var/deepbot/sessions/7089345671/ws/geekrem-13/buildSrc/src/main/kotlin/org/telegram/plugin/TelegramBuildAppPlugin.kt:115:49 Parameter 'layers' is never used, could be renamed to _
+w: file:///var/deepbot/sessions/7089345671/ws/geekrem-13/buildSrc/src/main/kotlin/org/telegram/tlrpc/SchemeTlValidator.kt:14:36 Parameter 'c' is never used, could be renamed to _
+w: file:///var/deepbot/sessions/7089345671/ws/geekrem-13/buildSrc/src/main/kotlin/org/telegram/tlrpc/telegram/TelegramCodeParser.kt:48:63 'asInt(): Int' is deprecated. Deprecated in Java
+
+> Task :buildSrc:compileJava NO-SOURCE
+> Task :buildSrc:compileGroovy NO-SOURCE
+> Task :buildSrc:classes
+> Task :buildSrc:jar
+
+> Configure project :jlatexmath
+WARNING: The option setting 'android.r8.optimizedResourceShrinking=true' is experimental.
+The current default is 'false'.
+WARNING: The option setting 'android.defaults.buildfeatures.buildconfig=true' is deprecated.
+The current default is 'false'.
+It will be removed in version 10.0 of the Android Gradle plugin.
+To keep using this feature, add the following to your module-level build.gradle files:
+    android.buildFeatures.buildConfig = true
+or from Android Studio, click: `Refactor` > `Migrate BuildConfig to Gradle Build Files`.
+
+> Configure project :TMessagesProj
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+WARNING: [CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [27.2.12479018] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
+The google-services Gradle plugin needs to be applied on a project with com.android.application or com.android.dynamic-feature.
+
+> Configure project :TMessagesProj_AppHuawei
+--W- Build Environment: AGConnect plugin version is: 1.9.1.301, Gradle version is: 8.13, Android Plugin version is: 8.13.2
+--I- Using the AGConnect-Config file: /var/deepbot/sessions/7089345671/ws/geekrem-13/TMessagesProj_AppHuawei/agconnect-services.json
+--W- The variant: afatDebug, Use the json file: /var/deepbot/sessions/7089345671/ws/geekrem-13/TMessagesProj_AppHuawei/agconnect-services.json
+--I- Using the AGConnect-Config file: /var/deepbot/sessions/7089345671/ws/geekrem-13/TMessagesProj_AppHuawei/agconnect-services.json
+--W- The variant: afatRelease, Use the json file: /var/deepbot/sessions/7089345671/ws/geekrem-13/TMessagesProj_AppHuawei/agconnect-services.json
+Warning: SDK processing. This version only understands SDK XML versions up to 3 but an SDK XML file of version 4 was encountered. This can happen if you use versions of Android Studio and the command-line tools that were released at different times.
+
+> Task :jlatexmath:preBuild UP-TO-DATE
+> Task :jlatexmath:preReleaseBuild UP-TO-DATE
+> Task :TMessagesProj_Modules:media3:media-lib-common:preBuild UP-TO-DATE
+> Task :TMessagesProj_Modules:media3:media-lib-common:preReleaseBuild UP-TO-DATE
+> Task :TMessagesProj_Modules:media3:media-lib-container:preBuild UP-TO-DATE
+> Task :TMessagesProj_Modules:media3:media-lib-container:preReleaseBuild UP-TO-DATE
+> Task :TMessagesProj_Modules:media3:media-lib-database:preBuild UP-TO-DATE
+> Task :TMessagesProj_Modules:media3:media-lib-database:preReleaseBuild UP-TO-DATE
+> Task :TMessagesProj_Modules:media3:media-lib-datasource:preBuild UP-TO-DATE
+> Task :TMessagesProj_App:preBuild UP-TO-DATE
+> Task :TMessagesProj_Modules:media3:media-lib-datasource:preReleaseBuild UP-TO-DATE
+> Task :TMessagesProj_App:preAfatReleaseBuild UP-TO-DATE
+> Task :TMessagesProj_Modules:media3:media-lib-decoder:preBuild UP-TO-DATE
+> Task :TMessagesProj_Modules:media3:media-lib-decoder:preReleaseBuild UP-TO-DATE
+> Task :TMessagesProj:checkVisibility
+> Task :TMessagesProj:preBuild
+> Task :TMessagesProj:preStandaloneBuild
+> Task :jlatexmath:mergeReleaseJniLibFolders
+> Task :TMessagesProj_Modules:media3:media-lib-container:mergeReleaseJniLibFolders
+> Task :TMessagesProj_Modules:media3:media-lib-common:mergeReleaseJniLibFolders
+> Task :TMessagesProj_Modules:media3:media-lib-database:mergeReleaseJniLibFolders
+> Task :TMessagesProj_App:mergeAfatReleaseJniLibFolders UP-TO-DATE
+> Task :jlatexmath:mergeReleaseNativeLibs NO-SOURCE
+> Task :TMessagesProj_Modules:media3:media-lib-container:mergeReleaseNativeLibs NO-SOURCE
+> Task :TMessagesProj_Modules:media3:media-lib-common:mergeReleaseNativeLibs NO-SOURCE
+> Task :TMessagesProj_Modules:media3:media-lib-database:mergeReleaseNativeLibs NO-SOURCE
+> Task :TMessagesProj_Modules:media3:media-lib-decoder-ffmpeg:preBuild UP-TO-DATE
+> Task :TMessagesProj_Modules:media3:media-lib-common:copyReleaseJniLibsProjectOnly
+> Task :TMessagesProj_Modules:media3:media-lib-decoder:mergeReleaseJniLibFolders
+> Task :TMessagesProj_Modules:media3:media-lib-container:copyReleaseJniLibsProjectOnly
+> Task :TMessagesProj_Modules:media3:media-lib-datasource:mergeReleaseJniLibFolders
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer:preBuild UP-TO-DATE
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer:preReleaseBuild UP-TO-DATE
+> Task :TMessagesProj_Modules:media3:media-lib-decoder-ffmpeg:preReleaseBuild UP-TO-DATE
+> Task :jlatexmath:copyReleaseJniLibsProjectOnly
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-dash:preBuild UP-TO-DATE
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-dash:preReleaseBuild UP-TO-DATE
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-hls:preBuild UP-TO-DATE
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-hls:preReleaseBuild UP-TO-DATE
+> Task :TMessagesProj_Modules:media3:media-lib-decoder:mergeReleaseNativeLibs NO-SOURCE
+> Task :TMessagesProj_Modules:media3:media-lib-database:copyReleaseJniLibsProjectOnly
+> Task :TMessagesProj_Modules:media3:media-lib-extractor:preBuild UP-TO-DATE
+> Task :TMessagesProj_Modules:media3:media-lib-extractor:preReleaseBuild UP-TO-DATE
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer:mergeReleaseJniLibFolders
+> Task :TMessagesProj_Modules:media3:media-lib-datasource:mergeReleaseNativeLibs NO-SOURCE
+> Task :TMessagesProj_Modules:media3:media-lib-decoder:copyReleaseJniLibsProjectOnly
+> Task :TMessagesProj_Modules:media3:media-lib-decoder-ffmpeg:mergeReleaseJniLibFolders
+> Task :TMessagesProj_Modules:media3:media-lib-session:preBuild UP-TO-DATE
+> Task :TMessagesProj_Modules:media3:media-lib-session:preReleaseBuild UP-TO-DATE
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-dash:mergeReleaseJniLibFolders
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-hls:mergeReleaseJniLibFolders
+> Task :TMessagesProj_Modules:media3:media-lib-datasource:copyReleaseJniLibsProjectOnly
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer:mergeReleaseNativeLibs NO-SOURCE
+> Task :TMessagesProj_Modules:media3:media-lib-decoder-ffmpeg:mergeReleaseNativeLibs NO-SOURCE
+> Task :TMessagesProj_Modules:media3:media-lib-extractor:mergeReleaseJniLibFolders
+> Task :jlatexmath:prepareReleaseArtProfile UP-TO-DATE
+> Task :TMessagesProj_Modules:media3:media-lib-session:mergeReleaseJniLibFolders
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer:copyReleaseJniLibsProjectOnly
+> Task :TMessagesProj_Modules:media3:media-lib-decoder-ffmpeg:copyReleaseJniLibsProjectOnly
+> Task :TMessagesProj_Modules:media3:media-lib-extractor:mergeReleaseNativeLibs NO-SOURCE
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-dash:mergeReleaseNativeLibs NO-SOURCE
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-hls:mergeReleaseNativeLibs NO-SOURCE
+> Task :TMessagesProj_Modules:media3:media-lib-session:mergeReleaseNativeLibs NO-SOURCE
+> Task :TMessagesProj_Modules:media3:media-lib-common:prepareReleaseArtProfile UP-TO-DATE
+> Task :TMessagesProj_Modules:media3:media-lib-database:prepareReleaseArtProfile UP-TO-DATE
+> Task :TMessagesProj_Modules:media3:media-lib-container:prepareReleaseArtProfile UP-TO-DATE
+> Task :TMessagesProj_Modules:media3:media-lib-extractor:copyReleaseJniLibsProjectOnly
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-dash:copyReleaseJniLibsProjectOnly
+> Task :TMessagesProj_Modules:media3:media-lib-session:copyReleaseJniLibsProjectOnly
+> Task :TMessagesProj_Modules:media3:media-lib-decoder:prepareReleaseArtProfile UP-TO-DATE
+> Task :TMessagesProj_Modules:media3:media-lib-decoder-ffmpeg:prepareReleaseArtProfile UP-TO-DATE
+> Task :TMessagesProj_Modules:media3:media-lib-datasource:prepareReleaseArtProfile UP-TO-DATE
+> Task :TMessagesProj_Modules:media3:media-lib-extractor:prepareReleaseArtProfile UP-TO-DATE
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-hls:copyReleaseJniLibsProjectOnly
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-hls:prepareReleaseArtProfile UP-TO-DATE
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer:prepareReleaseArtProfile UP-TO-DATE
+> Task :TMessagesProj_Modules:media3:media-lib-session:prepareReleaseArtProfile UP-TO-DATE
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-dash:prepareReleaseArtProfile UP-TO-DATE
+> Task :TMessagesProj_Modules:media3:media-lib-common:generateReleaseBuildConfig
+> Task :TMessagesProj_Modules:media3:media-lib-decoder:generateReleaseBuildConfig
+> Task :TMessagesProj_Modules:media3:media-lib-database:generateReleaseBuildConfig
+> Task :TMessagesProj_Modules:media3:media-lib-datasource:generateReleaseBuildConfig
+> Task :TMessagesProj_Modules:media3:media-lib-container:generateReleaseBuildConfig
+> Task :TMessagesProj:configureCMakeRelWithDebInfo[arm64-v8a]
+> Task :jlatexmath:generateReleaseBuildConfig
+> Task :TMessagesProj_Modules:media3:media-lib-common:generateReleaseResValues
+> Task :TMessagesProj_Modules:media3:media-lib-container:generateReleaseResValues
+> Task :TMessagesProj_Modules:media3:media-lib-datasource:generateReleaseResValues
+> Task :jlatexmath:generateReleaseResValues
+> Task :TMessagesProj_Modules:media3:media-lib-decoder:generateReleaseResValues
+> Task :TMessagesProj_Modules:media3:media-lib-database:generateReleaseResValues
+> Task :TMessagesProj_Modules:media3:media-lib-common:generateReleaseResources
+> Task :TMessagesProj_Modules:media3:media-lib-container:generateReleaseResources
+> Task :TMessagesProj_Modules:media3:media-lib-datasource:generateReleaseResources
+> Task :TMessagesProj_Modules:media3:media-lib-database:generateReleaseResources
+> Task :TMessagesProj_Modules:media3:media-lib-decoder:generateReleaseResources
+> Task :jlatexmath:generateReleaseResources
+> Task :TMessagesProj_Modules:media3:media-lib-database:packageReleaseResources
+> Task :TMessagesProj_Modules:media3:media-lib-common:packageReleaseResources
+> Task :TMessagesProj_Modules:media3:media-lib-decoder:packageReleaseResources
+> Task :TMessagesProj_Modules:media3:media-lib-datasource:packageReleaseResources
+> Task :TMessagesProj_Modules:media3:media-lib-container:packageReleaseResources
+> Task :TMessagesProj_Modules:media3:media-lib-common:processReleaseNavigationResources
+> Task :TMessagesProj_Modules:media3:media-lib-database:processReleaseNavigationResources
+> Task :TMessagesProj_Modules:media3:media-lib-datasource:processReleaseNavigationResources
+> Task :TMessagesProj_Modules:media3:media-lib-decoder:processReleaseNavigationResources
+> Task :jlatexmath:packageReleaseResources
+> Task :TMessagesProj_Modules:media3:media-lib-container:processReleaseNavigationResources
+> Task :jlatexmath:processReleaseNavigationResources
+> Task :TMessagesProj_Modules:media3:media-lib-common:parseReleaseLocalResources
+> Task :TMessagesProj_Modules:media3:media-lib-container:parseReleaseLocalResources
+> Task :TMessagesProj_Modules:media3:media-lib-database:parseReleaseLocalResources
+> Task :TMessagesProj_Modules:media3:media-lib-datasource:parseReleaseLocalResources
+> Task :jlatexmath:parseReleaseLocalResources
+> Task :TMessagesProj_Modules:media3:media-lib-decoder:parseReleaseLocalResources
+> Task :TMessagesProj_Modules:media3:media-lib-common:javaPreCompileRelease
+> Task :jlatexmath:javaPreCompileRelease
+> Task :TMessagesProj_Modules:media3:media-lib-container:generateReleaseRFile
+> Task :TMessagesProj_Modules:media3:media-lib-container:javaPreCompileRelease
+> Task :TMessagesProj_Modules:media3:media-lib-common:generateReleaseRFile
+> Task :TMessagesProj_Modules:media3:media-lib-datasource:generateReleaseRFile
+> Task :TMessagesProj_Modules:media3:media-lib-database:javaPreCompileRelease
+> Task :jlatexmath:generateReleaseRFile
+> Task :TMessagesProj_Modules:media3:media-lib-database:generateReleaseRFile
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :TMessagesProj_Modules:media3:media-lib-decoder-ffmpeg:generateReleaseBuildConfig
+> Task :TMessagesProj_Modules:media3:media-lib-datasource:javaPreCompileRelease
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer:generateReleaseBuildConfig
+> Task :TMessagesProj_Modules:media3:media-lib-decoder:javaPreCompileRelease
+> Task :TMessagesProj_Modules:media3:media-lib-decoder:generateReleaseRFile
+> Task :TMessagesProj_Modules:media3:media-lib-decoder-ffmpeg:generateReleaseResValues
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer:generateReleaseResValues
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-dash:generateReleaseBuildConfig
+> Task :TMessagesProj_Modules:media3:media-lib-decoder-ffmpeg:generateReleaseResources
+> Task :TMessagesProj_Modules:media3:media-lib-extractor:generateReleaseBuildConfig
+> Task :TMessagesProj_Modules:media3:media-lib-extractor:generateReleaseResValues
+> Task :TMessagesProj_Modules:media3:media-lib-extractor:generateReleaseResources
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-dash:generateReleaseResValues
+> Task :TMessagesProj_Modules:media3:media-lib-decoder-ffmpeg:packageReleaseResources
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer:generateReleaseResources
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-dash:generateReleaseResources
+> Task :TMessagesProj_Modules:media3:media-lib-decoder-ffmpeg:processReleaseNavigationResources
+> Task :TMessagesProj_Modules:media3:media-lib-session:compileReleaseAidl
+> Task :TMessagesProj_Modules:media3:media-lib-extractor:packageReleaseResources
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-hls:generateReleaseBuildConfig
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-hls:generateReleaseResValues
+> Task :TMessagesProj_Modules:media3:media-lib-extractor:processReleaseNavigationResources
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-dash:packageReleaseResources
+> Task :TMessagesProj_Modules:media3:media-lib-decoder-ffmpeg:javaPreCompileRelease
+> Task :TMessagesProj_Modules:media3:media-lib-extractor:parseReleaseLocalResources
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-dash:processReleaseNavigationResources
+> Task :TMessagesProj_Modules:media3:media-lib-decoder-ffmpeg:parseReleaseLocalResources
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-hls:generateReleaseResources
+> Task :TMessagesProj_Modules:media3:media-lib-extractor:javaPreCompileRelease
+> Task :TMessagesProj_Modules:media3:media-lib-decoder-ffmpeg:generateReleaseRFile
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-hls:packageReleaseResources
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-dash:parseReleaseLocalResources
+> Task :TMessagesProj_Modules:media3:media-lib-extractor:generateReleaseRFile
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-hls:processReleaseNavigationResources
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-dash:javaPreCompileRelease
+> Task :TMessagesProj_Modules:media3:media-lib-session:generateReleaseBuildConfig
+> Task :TMessagesProj_Modules:media3:media-lib-session:generateReleaseResValues
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-dash:generateReleaseRFile
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-hls:parseReleaseLocalResources
+> Task :TMessagesProj_Modules:media3:media-lib-session:generateReleaseResources
+> Task :TMessagesProj_Modules:media3:media-lib-container:writeReleaseAarMetadata
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-hls:generateReleaseRFile
+> Task :TMessagesProj_Modules:media3:media-lib-database:writeReleaseAarMetadata
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-hls:javaPreCompileRelease
+> Task :TMessagesProj_Modules:media3:media-lib-datasource:writeReleaseAarMetadata
+> Task :TMessagesProj_Modules:media3:media-lib-decoder:writeReleaseAarMetadata
+> Task :TMessagesProj_Modules:media3:media-lib-decoder-ffmpeg:writeReleaseAarMetadata
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-dash:writeReleaseAarMetadata
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-hls:writeReleaseAarMetadata
+> Task :TMessagesProj_Modules:media3:media-lib-extractor:writeReleaseAarMetadata
+> Task :TMessagesProj_Modules:media3:media-lib-container:extractDeepLinksRelease
+> Task :TMessagesProj_Modules:media3:media-lib-database:extractDeepLinksRelease
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer:packageReleaseResources
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer:processReleaseNavigationResources
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer:parseReleaseLocalResources
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer:generateReleaseRFile
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer:javaPreCompileRelease
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer:writeReleaseAarMetadata
+> Task :TMessagesProj_Modules:media3:media-lib-datasource:extractDeepLinksRelease
+> Task :TMessagesProj_Modules:media3:media-lib-session:packageReleaseResources
+> Task :TMessagesProj_Modules:media3:media-lib-session:processReleaseNavigationResources
+
+> Task :TMessagesProj_Modules:media3:media-lib-database:processReleaseManifest
+package="androidx.media3.database" found in source AndroidManifest.xml: /var/deepbot/sessions/7089345671/ws/geekrem-13/TMessagesProj_Modules/media/libraries/database/src/main/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="androidx.media3.database" from the source AndroidManifest.xml: /var/deepbot/sessions/7089345671/ws/geekrem-13/TMessagesProj_Modules/media/libraries/database/src/main/AndroidManifest.xml.
+
+> Task :TMessagesProj_Modules:media3:media-lib-container:processReleaseManifest
+package="androidx.media3.container" found in source AndroidManifest.xml: /var/deepbot/sessions/7089345671/ws/geekrem-13/TMessagesProj_Modules/media/libraries/container/src/main/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="androidx.media3.container" from the source AndroidManifest.xml: /var/deepbot/sessions/7089345671/ws/geekrem-13/TMessagesProj_Modules/media/libraries/container/src/main/AndroidManifest.xml.
+
+> Task :TMessagesProj_Modules:media3:media-lib-decoder:extractDeepLinksRelease
+
+> Task :TMessagesProj_Modules:media3:media-lib-datasource:processReleaseManifest
+package="androidx.media3.datasource" found in source AndroidManifest.xml: /var/deepbot/sessions/7089345671/ws/geekrem-13/TMessagesProj_Modules/media/libraries/datasource/src/main/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="androidx.media3.datasource" from the source AndroidManifest.xml: /var/deepbot/sessions/7089345671/ws/geekrem-13/TMessagesProj_Modules/media/libraries/datasource/src/main/AndroidManifest.xml.
+
+> Task :TMessagesProj_Modules:media3:media-lib-session:javaPreCompileRelease
+> Task :TMessagesProj_Modules:media3:media-lib-decoder-ffmpeg:extractDeepLinksRelease
+> Task :TMessagesProj_Modules:media3:media-lib-decoder-ffmpeg:processReleaseManifest
+> Task :TMessagesProj_Modules:media3:media-lib-session:writeReleaseAarMetadata
+
+> Task :TMessagesProj_Modules:media3:media-lib-decoder:processReleaseManifest
+package="androidx.media3.decoder" found in source AndroidManifest.xml: /var/deepbot/sessions/7089345671/ws/geekrem-13/TMessagesProj_Modules/media/libraries/decoder/src/main/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="androidx.media3.decoder" from the source AndroidManifest.xml: /var/deepbot/sessions/7089345671/ws/geekrem-13/TMessagesProj_Modules/media/libraries/decoder/src/main/AndroidManifest.xml.
+
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer:extractDeepLinksRelease
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-dash:extractDeepLinksRelease
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-hls:extractDeepLinksRelease
+
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer:processReleaseManifest
+package="androidx.media3.exoplayer" found in source AndroidManifest.xml: /var/deepbot/sessions/7089345671/ws/geekrem-13/TMessagesProj_Modules/media/libraries/exoplayer/src/main/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="androidx.media3.exoplayer" from the source AndroidManifest.xml: /var/deepbot/sessions/7089345671/ws/geekrem-13/TMessagesProj_Modules/media/libraries/exoplayer/src/main/AndroidManifest.xml.
+
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-hls:processReleaseManifest
+package="androidx.media3.exoplayer.hls" found in source AndroidManifest.xml: /var/deepbot/sessions/7089345671/ws/geekrem-13/TMessagesProj_Modules/media/libraries/exoplayer_hls/src/main/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="androidx.media3.exoplayer.hls" from the source AndroidManifest.xml: /var/deepbot/sessions/7089345671/ws/geekrem-13/TMessagesProj_Modules/media/libraries/exoplayer_hls/src/main/AndroidManifest.xml.
+
+> Task :TMessagesProj_Modules:media3:media-lib-extractor:extractDeepLinksRelease
+
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-dash:processReleaseManifest
+package="androidx.media3.exoplayer.dash" found in source AndroidManifest.xml: /var/deepbot/sessions/7089345671/ws/geekrem-13/TMessagesProj_Modules/media/libraries/exoplayer_dash/src/main/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="androidx.media3.exoplayer.dash" from the source AndroidManifest.xml: /var/deepbot/sessions/7089345671/ws/geekrem-13/TMessagesProj_Modules/media/libraries/exoplayer_dash/src/main/AndroidManifest.xml.
+
+> Task :TMessagesProj_Modules:media3:media-lib-session:extractDeepLinksRelease
+> Task :TMessagesProj_Modules:media3:media-lib-container:processReleaseJavaRes NO-SOURCE
+> Task :TMessagesProj_Modules:media3:media-lib-database:processReleaseJavaRes NO-SOURCE
+> Task :TMessagesProj_Modules:media3:media-lib-session:parseReleaseLocalResources
+> Task :TMessagesProj_Modules:media3:media-lib-datasource:processReleaseJavaRes NO-SOURCE
+
+> Task :TMessagesProj_Modules:media3:media-lib-session:processReleaseManifest
+package="androidx.media3.session" found in source AndroidManifest.xml: /var/deepbot/sessions/7089345671/ws/geekrem-13/TMessagesProj_Modules/media/libraries/session/src/main/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="androidx.media3.session" from the source AndroidManifest.xml: /var/deepbot/sessions/7089345671/ws/geekrem-13/TMessagesProj_Modules/media/libraries/session/src/main/AndroidManifest.xml.
+
+> Task :TMessagesProj_Modules:media3:media-lib-decoder-ffmpeg:processReleaseJavaRes NO-SOURCE
+> Task :TMessagesProj_Modules:media3:media-lib-decoder:processReleaseJavaRes NO-SOURCE
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-hls:processReleaseJavaRes NO-SOURCE
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-dash:processReleaseJavaRes NO-SOURCE
+> Task :TMessagesProj_Modules:media3:media-lib-session:processReleaseJavaRes NO-SOURCE
+> Task :TMessagesProj_Modules:media3:media-lib-extractor:processReleaseJavaRes NO-SOURCE
+> Task :TMessagesProj_Modules:media3:media-lib-session:generateReleaseRFile
+
+> Task :TMessagesProj_Modules:media3:media-lib-extractor:processReleaseManifest
+package="androidx.media3.extractor" found in source AndroidManifest.xml: /var/deepbot/sessions/7089345671/ws/geekrem-13/TMessagesProj_Modules/media/libraries/extractor/src/main/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="androidx.media3.extractor" from the source AndroidManifest.xml: /var/deepbot/sessions/7089345671/ws/geekrem-13/TMessagesProj_Modules/media/libraries/extractor/src/main/AndroidManifest.xml.
+
+> Task :TMessagesProj_Modules:media3:media-lib-container:mergeReleaseShaders
+> Task :TMessagesProj_Modules:media3:media-lib-container:compileReleaseShaders NO-SOURCE
+> Task :TMessagesProj_Modules:media3:media-lib-datasource:mergeReleaseShaders
+> Task :TMessagesProj_Modules:media3:media-lib-container:generateReleaseAssets UP-TO-DATE
+> Task :TMessagesProj_Modules:media3:media-lib-datasource:compileReleaseShaders NO-SOURCE
+> Task :TMessagesProj_Modules:media3:media-lib-database:mergeReleaseShaders
+> Task :TMessagesProj_Modules:media3:media-lib-datasource:generateReleaseAssets UP-TO-DATE
+> Task :TMessagesProj_Modules:media3:media-lib-database:compileReleaseShaders NO-SOURCE
+> Task :TMessagesProj_Modules:media3:media-lib-database:generateReleaseAssets UP-TO-DATE
+> Task :TMessagesProj_Modules:media3:media-lib-database:mergeReleaseAssets
+> Task :TMessagesProj_Modules:media3:media-lib-decoder:mergeReleaseShaders
+> Task :TMessagesProj_Modules:media3:media-lib-decoder:compileReleaseShaders NO-SOURCE
+> Task :TMessagesProj_Modules:media3:media-lib-decoder:generateReleaseAssets UP-TO-DATE
+> Task :TMessagesProj_Modules:media3:media-lib-decoder-ffmpeg:mergeReleaseShaders
+> Task :TMessagesProj_Modules:media3:media-lib-container:mergeReleaseAssets
+> Task :TMessagesProj_Modules:media3:media-lib-decoder-ffmpeg:compileReleaseShaders NO-SOURCE
+> Task :TMessagesProj_Modules:media3:media-lib-decoder-ffmpeg:generateReleaseAssets UP-TO-DATE
+> Task :TMessagesProj_Modules:media3:media-lib-decoder:mergeReleaseAssets
+> Task :TMessagesProj_Modules:media3:media-lib-datasource:mergeReleaseAssets
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer:mergeReleaseShaders
+> Task :TMessagesProj_App:checkAfatReleaseDuplicateClasses UP-TO-DATE
+> Task :TMessagesProj_Modules:media3:media-lib-decoder-ffmpeg:mergeReleaseAssets
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer:compileReleaseShaders NO-SOURCE
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer:generateReleaseAssets UP-TO-DATE
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-dash:mergeReleaseShaders
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-dash:compileReleaseShaders NO-SOURCE
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-dash:generateReleaseAssets UP-TO-DATE
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-hls:mergeReleaseShaders
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer:mergeReleaseAssets
+> Task :TMessagesProj_Modules:media3:media-lib-extractor:mergeReleaseShaders
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-hls:compileReleaseShaders NO-SOURCE
+> Task :TMessagesProj_Modules:media3:media-lib-extractor:compileReleaseShaders NO-SOURCE
+> Task :TMessagesProj_Modules:media3:media-lib-extractor:generateReleaseAssets UP-TO-DATE
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-hls:generateReleaseAssets UP-TO-DATE
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-dash:mergeReleaseAssets
+> Task :TMessagesProj_App:generateAfatReleaseBuildConfig
+> Task :TMessagesProj_Modules:media3:media-lib-session:mergeReleaseShaders
+> Task :TMessagesProj_Modules:media3:media-lib-session:compileReleaseShaders NO-SOURCE
+> Task :TMessagesProj_Modules:media3:media-lib-session:generateReleaseAssets UP-TO-DATE
+> Task :TMessagesProj_App:javaPreCompileAfatRelease UP-TO-DATE
+> Task :TMessagesProj_Modules:media3:media-lib-extractor:mergeReleaseAssets
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-hls:mergeReleaseAssets
+> Task :TMessagesProj_App:generateAfatReleaseTelegramStrings UP-TO-DATE
+> Task :TMessagesProj_Modules:media3:media-lib-session:mergeReleaseAssets
+> Task :TMessagesProj_App:generateAfatReleaseResValues UP-TO-DATE
+> Task :TMessagesProj_App:processAfatReleaseGoogleServices UP-TO-DATE
+> Task :TMessagesProj_App:generateAfatReleaseResources UP-TO-DATE
+> Task :TMessagesProj_App:packageAfatReleaseResources UP-TO-DATE
+> Task :TMessagesProj_App:createAfatReleaseCompatibleScreenManifests
+> Task :TMessagesProj_App:extractDeepLinksAfatRelease UP-TO-DATE
+> Task :TMessagesProj_App:extractProguardFiles UP-TO-DATE
+> Task :TMessagesProj_App:processAfatReleaseJavaRes NO-SOURCE
+> Task :TMessagesProj_App:mergeAfatReleaseStartupProfile UP-TO-DATE
+> Task :TMessagesProj_App:mergeAfatReleaseShaders UP-TO-DATE
+> Task :TMessagesProj_App:compileAfatReleaseShaders NO-SOURCE
+> Task :TMessagesProj_App:generateAfatReleaseAssets UP-TO-DATE
+> Task :TMessagesProj_App:extractAfatReleaseVersionControlInfo
+> Task :TMessagesProj_App:collectAfatReleaseDependencies UP-TO-DATE
+> Task :TMessagesProj_App:sdkAfatReleaseDependencyData UP-TO-DATE
+> Task :TMessagesProj_App:validateSigningAfatRelease UP-TO-DATE
+> Task :TMessagesProj_App:writeAfatReleaseAppMetadata UP-TO-DATE
+> Task :TMessagesProj_App:writeAfatReleaseSigningConfigVersions UP-TO-DATE
+
+> Task :TMessagesProj_Modules:media3:media-lib-common:compileReleaseJavaWithJavac
+warning: unknown enum constant Level.FULL
+  reason: class file for com.google.j2objc.annotations.ReflectionSupport$Level not found
+
+> Task :jlatexmath:compileReleaseJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: /var/deepbot/sessions/7089345671/ws/geekrem-13/TMessagesProj/lib/jlatexmath/jlatexmath/src/main/java/org/scilab/forge/jlatexmath/PredefinedTeXFormulaParser.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :jlatexmath:mergeReleaseGeneratedProguardFiles UP-TO-DATE
+> Task :jlatexmath:exportReleaseConsumerProguardFiles UP-TO-DATE
+> Task :jlatexmath:writeReleaseAarMetadata
+> Task :jlatexmath:extractDeepLinksRelease
+> Task :jlatexmath:processReleaseJavaRes NO-SOURCE
+> Task :jlatexmath:processReleaseManifest
+> Task :jlatexmath:mergeReleaseShaders
+> Task :jlatexmath:compileReleaseShaders NO-SOURCE
+> Task :jlatexmath:generateReleaseAssets UP-TO-DATE
+> Task :jlatexmath:bundleLibRuntimeToJarRelease
+> Task :jlatexmath:bundleLibCompileToJarRelease
+> Task :jlatexmath:mergeReleaseAssets
+
+> Task :TMessagesProj_Modules:media3:media-lib-common:compileReleaseJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+1 warning
+
+> Task :TMessagesProj_Modules:media3:media-lib-common:mergeReleaseGeneratedProguardFiles UP-TO-DATE
+> Task :TMessagesProj_Modules:media3:media-lib-common:bundleLibCompileToJarRelease
+> Task :TMessagesProj_Modules:media3:media-lib-common:exportReleaseConsumerProguardFiles
+> Task :TMessagesProj_Modules:media3:media-lib-common:writeReleaseAarMetadata
+> Task :TMessagesProj_Modules:media3:media-lib-common:extractDeepLinksRelease
+
+> Task :TMessagesProj_Modules:media3:media-lib-common:processReleaseManifest
+package="androidx.media3.common" found in source AndroidManifest.xml: /var/deepbot/sessions/7089345671/ws/geekrem-13/TMessagesProj_Modules/media/libraries/common/src/main/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="androidx.media3.common" from the source AndroidManifest.xml: /var/deepbot/sessions/7089345671/ws/geekrem-13/TMessagesProj_Modules/media/libraries/common/src/main/AndroidManifest.xml.
+
+> Task :TMessagesProj_Modules:media3:media-lib-common:processReleaseJavaRes NO-SOURCE
+> Task :TMessagesProj_Modules:media3:media-lib-common:mergeReleaseShaders
+> Task :TMessagesProj_Modules:media3:media-lib-common:bundleLibRuntimeToJarRelease
+> Task :TMessagesProj_Modules:media3:media-lib-common:compileReleaseShaders NO-SOURCE
+> Task :TMessagesProj_Modules:media3:media-lib-common:generateReleaseAssets UP-TO-DATE
+> Task :TMessagesProj_Modules:media3:media-lib-common:mergeReleaseAssets
+> Task :TMessagesProj_Modules:media3:media-lib-database:compileReleaseJavaWithJavac
+
+> Task :TMessagesProj_Modules:media3:media-lib-container:compileReleaseJavaWithJavac
+warning: unknown enum constant MigrationStatus.STRICT
+  reason: class file for kotlin.annotations.jvm.MigrationStatus not found
+
+> Task :TMessagesProj_Modules:media3:media-lib-database:mergeReleaseGeneratedProguardFiles UP-TO-DATE
+> Task :TMessagesProj_Modules:media3:media-lib-database:bundleLibCompileToJarRelease
+
+> Task :TMessagesProj_Modules:media3:media-lib-decoder:compileReleaseJavaWithJavac
+warning: unknown enum constant MigrationStatus.STRICT
+  reason: class file for kotlin.annotations.jvm.MigrationStatus not found
+1 warning
+
+> Task :TMessagesProj_Modules:media3:media-lib-database:exportReleaseConsumerProguardFiles UP-TO-DATE
+> Task :TMessagesProj_Modules:media3:media-lib-database:bundleLibRuntimeToJarRelease
+> Task :TMessagesProj_Modules:media3:media-lib-decoder:bundleLibCompileToJarRelease
+> Task :TMessagesProj_Modules:media3:media-lib-decoder:mergeReleaseGeneratedProguardFiles UP-TO-DATE
+> Task :TMessagesProj_Modules:media3:media-lib-decoder:exportReleaseConsumerProguardFiles UP-TO-DATE
+> Task :TMessagesProj_Modules:media3:media-lib-decoder:bundleLibRuntimeToJarRelease
+
+> Task :TMessagesProj_Modules:media3:media-lib-container:compileReleaseJavaWithJavac
+1 warning
+
+> Task :TMessagesProj_Modules:media3:media-lib-container:mergeReleaseGeneratedProguardFiles UP-TO-DATE
+> Task :TMessagesProj_Modules:media3:media-lib-container:bundleLibCompileToJarRelease
+> Task :TMessagesProj_Modules:media3:media-lib-container:exportReleaseConsumerProguardFiles UP-TO-DATE
+> Task :TMessagesProj_Modules:media3:media-lib-container:bundleLibRuntimeToJarRelease
+
+> Task :TMessagesProj_Modules:media3:media-lib-extractor:compileReleaseJavaWithJavac
+warning: unknown enum constant When.MAYBE
+  reason: class file for javax.annotation.meta.When not found
+
+> Task :TMessagesProj_Modules:media3:media-lib-datasource:compileReleaseJavaWithJavac
+> Task :TMessagesProj_Modules:media3:media-lib-datasource:mergeReleaseGeneratedProguardFiles UP-TO-DATE
+> Task :TMessagesProj_Modules:media3:media-lib-datasource:bundleLibCompileToJarRelease
+> Task :TMessagesProj_Modules:media3:media-lib-datasource:exportReleaseConsumerProguardFiles
+> Task :TMessagesProj_Modules:media3:media-lib-datasource:bundleLibRuntimeToJarRelease
+
+> Task :TMessagesProj_Modules:media3:media-lib-session:compileReleaseJavaWithJavac
+warning: unknown enum constant When.MAYBE
+  reason: class file for javax.annotation.meta.When not found
+warning: unknown enum constant Level.FULL
+  reason: class file for com.google.j2objc.annotations.ReflectionSupport$Level not found
+warning: unknown enum constant MigrationStatus.STRICT
+  reason: class file for kotlin.annotations.jvm.MigrationStatus not found
+
+> Task :TMessagesProj_Modules:media3:media-lib-extractor:compileReleaseJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+1 warning
+
+> Task :TMessagesProj_Modules:media3:media-lib-extractor:mergeReleaseGeneratedProguardFiles UP-TO-DATE
+> Task :TMessagesProj_Modules:media3:media-lib-extractor:bundleLibCompileToJarRelease
+> Task :TMessagesProj_Modules:media3:media-lib-extractor:exportReleaseConsumerProguardFiles
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer:compileReleaseKotlin NO-SOURCE
+> Task :TMessagesProj_Modules:media3:media-lib-extractor:bundleLibRuntimeToJarRelease
+
+> Task :TMessagesProj_Modules:media3:media-lib-session:compileReleaseJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+3 warnings
+
+> Task :TMessagesProj_Modules:media3:media-lib-session:mergeReleaseGeneratedProguardFiles UP-TO-DATE
+> Task :TMessagesProj_Modules:media3:media-lib-session:exportReleaseConsumerProguardFiles UP-TO-DATE
+> Task :TMessagesProj_Modules:media3:media-lib-session:bundleLibCompileToJarRelease
+> Task :TMessagesProj_Modules:media3:media-lib-session:bundleLibRuntimeToJarRelease
+> Task :TMessagesProj:buildCMakeRelWithDebInfo[arm64-v8a][tmessages.49,twidget]
+> Task :TMessagesProj:preReleaseBuild
+
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer:compileReleaseJavaWithJavac
+warning: unknown enum constant Level.FULL
+  reason: class file for com.google.j2objc.annotations.ReflectionSupport$Level not found
+
+> Task :TMessagesProj:mergeReleaseJniLibFolders
+> Task :TMessagesProj:prepareReleaseArtProfile UP-TO-DATE
+> Task :TMessagesProj:mergeReleaseNativeLibs
+
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer:compileReleaseJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+1 warning
+
+> Task :TMessagesProj_App:mergeAfatReleaseArtProfile UP-TO-DATE
+> Task :TMessagesProj:generateReleaseBuildConfig
+> Task :TMessagesProj:generateReleaseLocalizationUtilsJava
+> Task :TMessagesProj:generateReleaseResValues
+> Task :TMessagesProj_App:expandAfatReleaseL8ArtProfileWildcards UP-TO-DATE
+> Task :TMessagesProj:compileReleaseAidl
+> Task :TMessagesProj:generateReleaseResources
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer:mergeReleaseGeneratedProguardFiles UP-TO-DATE
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer:bundleLibCompileToJarRelease
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer:exportReleaseConsumerProguardFiles
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer:processReleaseJavaRes NO-SOURCE
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer:bundleLibRuntimeToJarRelease
+> Task :TMessagesProj:copyReleaseJniLibsProjectOnly
+
+> Task :TMessagesProj_Modules:media3:media-lib-decoder-ffmpeg:compileReleaseJavaWithJavac
+Note: /var/deepbot/sessions/7089345671/ws/geekrem-13/TMessagesProj_Modules/media/libraries/decoder_ffmpeg/src/main/java/androidx/media3/decoder/ffmpeg/ExperimentalFfmpegVideoDecoder.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-dash:compileReleaseJavaWithJavac
+warning: unknown enum constant When.MAYBE
+  reason: class file for javax.annotation.meta.When not found
+
+> Task :TMessagesProj_Modules:media3:media-lib-decoder-ffmpeg:bundleLibCompileToJarRelease
+> Task :TMessagesProj_Modules:media3:media-lib-decoder-ffmpeg:mergeReleaseGeneratedProguardFiles UP-TO-DATE
+> Task :TMessagesProj_Modules:media3:media-lib-decoder-ffmpeg:exportReleaseConsumerProguardFiles
+> Task :TMessagesProj_Modules:media3:media-lib-decoder-ffmpeg:bundleLibRuntimeToJarRelease
+
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-hls:compileReleaseJavaWithJavac
+warning: unknown enum constant When.MAYBE
+  reason: class file for javax.annotation.meta.When not found
+
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-dash:compileReleaseJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+1 warning
+
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-dash:mergeReleaseGeneratedProguardFiles UP-TO-DATE
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-dash:bundleLibCompileToJarRelease
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-dash:exportReleaseConsumerProguardFiles UP-TO-DATE
+
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-hls:compileReleaseJavaWithJavac
+Note: /var/deepbot/sessions/7089345671/ws/geekrem-13/TMessagesProj_Modules/media/libraries/exoplayer_hls/src/main/java/androidx/media3/exoplayer/hls/HlsMediaSource.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+1 warning
+
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-dash:bundleLibRuntimeToJarRelease
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-hls:mergeReleaseGeneratedProguardFiles UP-TO-DATE
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-hls:bundleLibCompileToJarRelease
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-hls:exportReleaseConsumerProguardFiles UP-TO-DATE
+> Task :TMessagesProj_Modules:media3:media-lib-exoplayer-hls:bundleLibRuntimeToJarRelease
+> Task :TMessagesProj:packageReleaseResources
+> Task :TMessagesProj:processReleaseNavigationResources
+> Task :TMessagesProj_App:mergeAfatReleaseNativeLibs UP-TO-DATE
+> Task :TMessagesProj:javaPreCompileRelease
+> Task :TMessagesProj_App:stripAfatReleaseDebugSymbols UP-TO-DATE
+> Task :TMessagesProj_App:extractAfatReleaseNativeDebugMetadata UP-TO-DATE
+> Task :TMessagesProj:writeReleaseAarMetadata
+> Task :TMessagesProj_App:mergeAfatReleaseNativeDebugMetadata UP-TO-DATE
+> Task :TMessagesProj:extractDeepLinksRelease
+> Task :TMessagesProj:processReleaseJavaRes NO-SOURCE
+> Task :TMessagesProj:mergeReleaseShaders
+> Task :TMessagesProj:compileReleaseShaders NO-SOURCE
+> Task :TMessagesProj:generateReleaseAssets UP-TO-DATE
+> Task :TMessagesProj_App:processAfatReleaseNavigationResources UP-TO-DATE
+> Task :TMessagesProj_App:checkAfatReleaseAarMetadata UP-TO-DATE
+> Task :TMessagesProj:mergeReleaseAssets
+> Task :TMessagesProj_App:compileAfatReleaseNavigationResources UP-TO-DATE
+> Task :TMessagesProj_App:mapAfatReleaseSourceSetPaths UP-TO-DATE
+
+> Task :TMessagesProj:processReleaseManifest
+/var/deepbot/sessions/7089345671/ws/geekrem-13/TMessagesProj/src/main/AndroidManifest.xml:83:5-102 Warning:
+	uses-permission#android.permission.WRITE_EXTERNAL_STORAGE was tagged at AndroidManifest.xml:83 to replace another declaration but no other declaration present
+/var/deepbot/sessions/7089345671/ws/geekrem-13/TMessagesProj/src/main/AndroidManifest.xml:95:5-776:19 Warning:
+	application@android:supportsRtl was tagged at AndroidManifest.xml:95 to replace other declarations but no other declaration present
+
+> Task :TMessagesProj:parseReleaseLocalResources
+> Task :TMessagesProj:generateReleaseRFile
+> Task :TMessagesProj_App:mergeAfatReleaseResources UP-TO-DATE
+> Task :TMessagesProj_App:parseAfatReleaseLocalResources UP-TO-DATE
+
+> Task :TMessagesProj_App:processAfatReleaseMainManifest
+/var/deepbot/sessions/7089345671/ws/geekrem-13/TMessagesProj/config/release/AndroidManifest_SDK23.xml Warning:
+	uses-permission#android.permission.WRITE_EXTERNAL_STORAGE was tagged at AndroidManifest_SDK23.xml:0 to replace another declaration but no other declaration present
+/var/deepbot/sessions/7089345671/ws/geekrem-13/TMessagesProj/config/release/AndroidManifest_SDK23.xml:56:9-64:20 Warning:
+	receiver#com.google.android.gms.measurement.AppMeasurementReceiver@android:enabled was tagged at AndroidManifest_SDK23.xml:56 to replace other declarations but no other declaration present
+/var/deepbot/sessions/7089345671/ws/geekrem-13/TMessagesProj/config/release/AndroidManifest_SDK23.xml:66:9-70:40 Warning:
+	service#com.google.android.gms.measurement.AppMeasurementService@android:enabled was tagged at AndroidManifest_SDK23.xml:66 to replace other declarations but no other declaration present
+
+> Task :TMessagesProj_App:processAfatReleaseManifest
+> Task :TMessagesProj_App:mergeAfatReleaseJavaResource UP-TO-DATE
+> Task :TMessagesProj_App:processAfatReleaseManifestForPackage
+
+> Task :TMessagesProj_App:processAfatReleaseResources
+=== :TMessagesProj_App:processAfatReleaseResources ===
+AAPT additional parameters:
+  --stable-ids
+  /var/deepbot/sessions/7089345671/ws/geekrem-13/TMessagesProj_App/build/generated/telegramStrings/afatRelease/stable-ids.txt
+
+warn: removing resource com.geekrem.messenger:string/AddManyMembersAlertNamesText_few without required default value.
+warn: removing resource com.geekrem.messenger:string/AddManyMembersAlertNamesText_two without required default value.
+warn: removing resource com.geekrem.messenger:string/AddManyMembersAlertTitle_few without required default value.
+warn: removing resource com.geekrem.messenger:string/AddManyMembersAlertTitle_many without required default value.
+warn: removing resource com.geekrem.messenger:string/AddManyMembersAlertTitle_two without required default value.
+warn: removing resource com.geekrem.messenger:string/EmailPasswordConfirmText3 without required default value.
+warn: removing resource com.geekrem.messenger:string/Languages_few without required default value.
+warn: removing resource com.geekrem.messenger:string/Languages_many without required default value.
+warn: removing resource com.geekrem.messenger:string/Languages_two without required default value.
+warn: removing resource com.geekrem.messenger:string/Languages_zero without required default value.
+warn: removing resource com.geekrem.messenger:string/NoContactsYet without required default value.
+warn: removing resource com.geekrem.messenger:string/NoContactsYetLine1 without required default value.
+warn: removing resource com.geekrem.messenger:string/NoContactsYetLine2 without required default value.
+warn: removing resource com.geekrem.messenger:string/NoContactsYetLine3 without required default value.
+warn: removing resource com.geekrem.messenger:string/PleaseEnterFirstPassword without required default value.
+warn: removing resource com.geekrem.messenger:string/PleaseEnterPassword without required default value.
+warn: removing resource com.geekrem.messenger:string/ResetAccountButton without required default value.
+warn: removing resource com.geekrem.messenger:string/ResetMyAccountText without required default value.
+warn: removing resource com.geekrem.messenger:string/ShareTelegram without required default value.
+warn: removing resource com.geekrem.messenger:string/UseProxyForCalls without required default value.
+warn: removing resource com.geekrem.messenger:string/UseProxyForCallsInfo without required default value.
+warn: removing resource com.geekrem.messenger:string/WidgetPasscodeEnable2 without required default value.
+warn: removing resource com.geekrem.messenger:string/YourEmailCode without required default value.
+warn: removing resource com.geekrem.messenger:string/YourEmailCodeInfo without required default value.
+warn: removing resource com.geekrem.messenger:string/YourPasswordSuccessText without required default value.
+warn: removing resource com.geekrem.messenger:string/formatterMonthName without required default value.
+warn: removing resource com.geekrem.messenger:string/formatterMonthYear2 without required default value.
+
+
+> Task :TMessagesProj_App:generateAfatReleaseLottieMeta UP-TO-DATE
+> Task :TMessagesProj_App:generateAfatReleaseStringResourceIdsAsset UP-TO-DATE
+> Task :TMessagesProj_App:mergeAfatReleaseAssets UP-TO-DATE
+> Task :TMessagesProj_App:compressAfatReleaseAssets UP-TO-DATE
+> Task :TMessagesProj:compileReleaseJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :TMessagesProj:mergeReleaseGeneratedProguardFiles UP-TO-DATE
+> Task :TMessagesProj:exportReleaseConsumerProguardFiles UP-TO-DATE
+> Task :TMessagesProj:bundleLibCompileToJarRelease
+> Task :TMessagesProj:bundleLibRuntimeToJarRelease
+> Task :TMessagesProj_App:compileAfatReleaseJavaWithJavac
+> Task :TMessagesProj_App:mergeAfatReleaseGeneratedProguardFiles UP-TO-DATE
+> Task :TMessagesProj_App:expandAfatReleaseArtProfileWildcards
+> Task :TMessagesProj_App:minifyAfatReleaseWithR8
+> Task :TMessagesProj_App:convertShrunkResourcesToBinaryAfatRelease
+> Task :TMessagesProj_App:optimizeAfatReleaseResources
+> Task :TMessagesProj_App:l8DexDesugarLibAfatRelease
+> Task :TMessagesProj_App:compileAfatReleaseArtProfile
+> Task :TMessagesProj_App:packageAfatRelease
+> Task :TMessagesProj_App:createAfatReleaseApkListingFileRedirect
+> Task :TMessagesProj_App:assembleAfatRelease
+
+[Incubating] Problems report is available at: file:///var/deepbot/sessions/7089345671/ws/geekrem-13/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.13/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 13m 49s
+335 actionable tasks: 266 executed, 69 up-to-date

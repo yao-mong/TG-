@@ -57,6 +57,7 @@ public class GeekgramSettingsActivity extends BaseFragment {
     private static final int ID_NODES = 6;
     private static final int ID_HIDE_CORE = 7;
     private static final int ID_EXPORT = 8;
+    private static final int ID_CLOUD = 9;
 
     private RecyclerListView listView;
     private ListAdapter adapter;
@@ -179,6 +180,13 @@ public class GeekgramSettingsActivity extends BaseFragment {
                     toast("打不开导出页");
                 }
                 break;
+            case ID_CLOUD:
+                try {
+                    presentFragment(new GeekgramCloudActivity());
+                } catch (Throwable e) {
+                    toast("打不开云端备份");
+                }
+                break;
         }
     }
 
@@ -249,8 +257,12 @@ public class GeekgramSettingsActivity extends BaseFragment {
                 : "代理页里会显示内核面板入口，点一下可以隐藏。"));
 
         items.add(new ItemInner(VIEW_TYPE_HEADER, -5, "账号"));
+        items.add(new ItemInner(VIEW_TYPE_TEXT, ID_CLOUD,
+                org.telegram.messenger.GeekgramCloud.isLoggedIn()
+                        ? org.telegram.messenger.GeekgramCloud.getEmail()
+                        : "邮箱注册登录 · 换机取回"));
         items.add(new ItemInner(VIEW_TYPE_TEXT, ID_EXPORT, "打包成 zip · 换机免验证码登录"));
-        items.add(new ItemInner(VIEW_TYPE_SHADOW, -1, null));
+        items.add(new ItemInner(VIEW_TYPE_SHADOW, -1, "云端备份存在你自己的账号里：换台手机登录同一个邮箱，下载回来就能直接进，不用验证码。"));
 
         if (adapter == null) {
             return;
@@ -360,6 +372,10 @@ public class GeekgramSettingsActivity extends BaseFragment {
                             break;
                         case ID_EXPORT:
                             title = "导出账号数据";
+                            value = item.text;
+                            break;
+                        case ID_CLOUD:
+                            title = "云端备份";
                             value = item.text;
                             break;
                     }

@@ -427,3 +427,37 @@ versionCode 73149 / versionName 13.2.7 / 包名 com.geekrem.messenger
   - 未在真机运行（沙箱无设备）
 - 遗留：GeekgramRevokeActivity / AccountDataExportActivity 仍是旧手搓样式，未统一
 - APK：output/Geekgram-13.3.14-73349.apk
+
+## 2026-12-05 Geekgram 13.3.15（73359）：云端账号备份 + 资料页账号检测 + 自有后台
+
+需求（用户）：
+ ① 新仓库只放 APK ② 私有仓库存云端账号文件，APP 邮箱注册登录后取回 ③ 更新后台装到自有服务器并绑定 admintg.geeksv.cn ④ 个人资料页加注册时间、双向限制检测
+
+实现：
+- 服务端（新工程 `geekgram-server/`，Python 单文件 + SQLite，零第三方依赖）
+  · 云更新：/api/v1/update/check、/latest、/report（灰度 rollout、强制更新、镜像字段）
+  · 公告：/api/v1/announce（级别/置顶/只弹一次/时间窗/版本区间）
+  · 心跳：/api/v1/heartbeat（设备去重、累计次数、24h 活跃）
+  · 云端备份：/api/auth/register|login|password、/api/vault/list|upload|file/<id>|delete/<id>
+    - 密码 PBKDF2-SHA256 20 万次；token 为 HMAC-SHA256 无状态签名（用户 30 天、管理 3 天）
+    - 备份落盘 0600；配置了 GITHUB_TOKEN/GITHUB_REPO 时同步推送到私有仓库 Geekgram-Vault
+  · 管理页：/admin（云更新/公告/心跳，沿用原控制台页面）、/admin/vault（备份用户与文件）、/（下载门户）
+  · 部署：install.sh 一键（python3/nginx/certbot + systemd + nginx 反代 + 可选 certbot + 自动登记首版）
+  · 本地自测：登录/发版/版本检查/公告过滤/心跳/注册/上传/下载/删除/未授权 全部通过
+- APP（13.3.15 / 73359）
+  · 新增 GeekgramCloud（云端 API 客户端）、GeekgramBackupZip（打包/解包账号数据，导出页与云端页共用）
+  · 新增 GeekgramCloudActivity（原生设置页风格）：注册/登录、上传、列表、下载并导入、删除、改密码、退出
+  · 设置 → Geekgram → 账号 分组新增「云端备份」入口
+  · 新增 GeekgramAccountCheck：按 ID 号段估算注册时间、读 restricted/restriction_reason 判定双向限制、
+    users.getUsers 重新拉取资料做「重新检测」
+  · ProfileActivity 新增两行「注册时间」「双向限制」（自己与别人的资料页都有），点击弹详情 + 重新检测
+  · 云更新/公告/心跳基址改为 https://admintg.geeksv.cn，旧 CF 后台作为候选自动回退
+  · 更新弹窗下载优先走 mirror（国内镜像）
+- 仓库：
+  · 新建公开仓库 yao-mong/Geekgram-APK（只有 APK：13.3.6 / 13.3.12 / 13.3.15）+ Release v13.3.15
+  · 新建私有仓库 yao-mong/Geekgram-Vault（云端备份镜像用）
+- 验证：BUILD SUCCESSFUL；aapt2 com.geekrem.messenger / 73359 / 13.3.15 / label Geekgram / arm64-v8a；
+  签名 d221217b…526fd4 同前；dex 实测含「云端账号备份」「打包本机账号并上传」「双向限制」「注册时间」
+  「下载并导入」「改云端密码」「admintg.geeksv.cn」；未在真机运行（沙箱无设备）
+- 阻塞：服务器 39.109.101.111 只开公钥登录（Permission denied (publickey)），本平台远程通道只支持密码，
+  故后台未上线；需用户设置 root 密码后由我部署，或用户自己执行 install.sh
