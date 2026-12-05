@@ -67,6 +67,7 @@ public class GeekgramCloudActivity extends BaseFragment {
     private static final int ID_REFRESH = 3;
     private static final int ID_PASSWORD = 4;
     private static final int ID_LOGOUT = 5;
+    private static final int ID_SWITCH = 6;
     private static final int ID_ITEM_BASE = 1000;
 
     private RecyclerListView listView;
@@ -140,7 +141,11 @@ public class GeekgramCloudActivity extends BaseFragment {
         }
         switch (item.id) {
             case ID_ACCOUNT:
-                showAuthDialog();
+                if (GeekgramCloud.isLoggedIn()) {
+                    confirmSwitchAccount();
+                } else {
+                    showAuthDialog();
+                }
                 break;
             case ID_UPLOAD:
                 doUpload();
@@ -153,6 +158,12 @@ public class GeekgramCloudActivity extends BaseFragment {
                 break;
             case ID_LOGOUT:
                 confirmLogout();
+                break;
+            case ID_SWITCH:
+                confirmSwitchAccount();
+                break;
+            case ID_CREATED:
+                toast("这是云端账号的注册时间");
                 break;
         }
     }
@@ -177,11 +188,35 @@ public class GeekgramCloudActivity extends BaseFragment {
         if (getParentActivity() == null) {
             return;
         }
-        // 登录 / 注册（注册要邮箱验证码），成功后刷新列表
-        GeekgramCloudAuth.show(getParentActivity(), () -> {
+        // 登录 / 注册分成两页，成功后刷新列表
+        GeekgramCloudAuthActivity.start(getParentActivity(), GeekgramCloudAuthActivity.MODE_LOGIN, () -> {
             updateItems(true);
             loadList(false);
         });
+    }
+
+    /** 退出当前云端账号，换另一个邮箱登录 */
+    private void confirmSwitchAccount() {
+        if (getParentActivity() == null) {
+            return;
+        }
+        AlertDialog.Builder b = new AlertDialog.Builder(getParentActivity());
+        b.setTitle("切换云端账号");
+        b.setMessage("当前账号：" + GeekgramCloud.getEmail()
+                + "\n\n退出后本机的账号备份不受影响，用另一个邮箱登录就能看到那个账号下的备份。");
+        b.setPositiveButton("切换", (d, w) -> {
+            GeekgramCloud.logout();
+            backups.clear();
+            updateItems(true);
+            if (getParentActivity() != null) {
+                GeekgramCloudAuthActivity.start(getParentActivity(), GeekgramCloudAuthActivity.MODE_LOGIN, () -> {
+                    updateItems(true);
+                    loadList(false);
+                });
+            }
+        });
+        b.setNegativeButton("取消", null);
+        showDialog(b.create());
     }
 
     private void showPasswordDialog() {
@@ -420,7 +455,8 @@ public class GeekgramCloudActivity extends BaseFragment {
         items.add(new ItemInner(VIEW_TYPE_HEADER, -1, "云端账号"));
         if (GeekgramCloud.isLoggedIn()) {
             items.add(new ItemInner(VIEW_TYPE_TEXT, ID_ACCOUNT, GeekgramCloud.getEmail()));
-            items.add(new ItemInner(VIEW_TYPE_TEXT, ID_CREATED, "点击切换账号"));
+            items.add(new ItemInner(VIEW_TYPE_TEXT, ID_CREATED, fmtTime(GeekgramCloud.getCreatedAt())));
+            items.add(new ItemInner(VIEW_TYPE_TEXT, ID_SWITCH, "换一个邮箱登录"));
             items.add(new ItemInner(VIEW_TYPE_TEXT, ID_PASSWORD, "改云端密码"));
         } else {
             items.add(new ItemInner(VIEW_TYPE_TEXT, ID_ACCOUNT, "点这里登录或注册"));
@@ -561,6 +597,9 @@ public class GeekgramCloudActivity extends BaseFragment {
                             break;
                         case ID_LOGOUT:
                             title = "退出登录";
+                            break;
+                        case ID_SWITCH:
+                            title = "切换账号";
                             break;
                         default:
                             title = "备份";

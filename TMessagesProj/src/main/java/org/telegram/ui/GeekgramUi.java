@@ -31,6 +31,8 @@ import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.R;
 import org.telegram.ui.ActionBar.ActionBar;
 import org.telegram.ui.ActionBar.Theme;
+import org.telegram.ui.ActionBar.ThemeBind;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
 public final class GeekgramUi {
 
@@ -312,6 +314,68 @@ public final class GeekgramUi {
         button.setBackground(background);
         button.setOnClickListener(listener);
         return button;
+    }
+
+    /** 卡片里的输入行（Telegram 设置页里改名字那种：左边留白、底部一条细线） */
+    public static EditTextBoldCursor input(Context context, String hint, int inputType) {
+        EditTextBoldCursor f = new EditTextBoldCursor(context);
+        f.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
+        ThemeBind.hintTextColor(f, Theme.key_windowBackgroundWhiteHintText, null);
+        ThemeBind.textColor(f, Theme.key_windowBackgroundWhiteBlackText, null);
+        f.setBackgroundDrawable(null);
+        ThemeBind.lineColors(f, Theme.key_windowBackgroundWhiteInputField,
+                Theme.key_windowBackgroundWhiteInputFieldActivated, Theme.key_text_RedRegular, null);
+        f.setMaxLines(1);
+        f.setLines(1);
+        f.setSingleLine(true);
+        f.setGravity(Gravity.LEFT);
+        f.setInputType(inputType);
+        f.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_NEXT);
+        f.setHint(hint);
+        ThemeBind.cursorColor(f, Theme.key_windowBackgroundWhiteBlackText, null);
+        f.setCursorSize(dp(20));
+        f.setCursorWidth(1.5f);
+        return f;
+    }
+
+    /** 把输入行放进卡片（上下 padding + 左右 16dp） */
+    public static void addInput(LinearLayout card, android.widget.EditText field) {
+        Context context = card.getContext();
+        LinearLayout row = new LinearLayout(context);
+        row.setOrientation(LinearLayout.VERTICAL);
+        row.setPadding(dp(16), dp(8), dp(16), dp(8));
+        row.addView(field, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(44)));
+        card.addView(row);
+    }
+
+    /** 一行里放输入框 + 右侧蓝色小按钮（验证码那种） */
+    public static void addInputWithAction(LinearLayout card, android.widget.EditText field, TextView action) {
+        Context context = card.getContext();
+        LinearLayout row = new LinearLayout(context);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setPadding(dp(16), dp(8), dp(16), dp(8));
+        row.addView(field, new LinearLayout.LayoutParams(0, dp(44), 1f));
+        action.setPadding(dp(10), 0, 0, 0);
+        action.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
+        action.setTextColor(accent());
+        action.setGravity(Gravity.CENTER);
+        row.addView(action, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, dp(44)));
+        card.addView(row);
+    }
+
+    /** 居中一行的蓝色文字按钮（「没有账号？注册」这种） */
+    public static TextView textButton(Context context, String text, View.OnClickListener listener) {
+        TextView view = new TextView(context);
+        view.setText(text);
+        view.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
+        view.setTextColor(accent());
+        view.setGravity(Gravity.CENTER);
+        view.setPadding(dp(16), dp(16), dp(16), dp(16));
+        view.setOnClickListener(listener);
+        return view;
     }
 
     /** 灰色说明块 */

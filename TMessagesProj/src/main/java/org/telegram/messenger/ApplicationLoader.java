@@ -310,6 +310,13 @@ public class ApplicationLoader extends Application {
             FileLog.e(e);
         }
 
+        // Geekgram: 老版本导入过的账号，聊天列表会因为「已加载完」标记而不显示，这里修一次
+        try {
+            GeekgramAccountImport.fixDialogsOnce(this);
+        } catch (Throwable e) {
+            FileLog.e(e);
+        }
+
         // AndroidUtilities must be initialized before FileLog
         final String helloWorld = AndroidUtilities.getHelloWorld();
 

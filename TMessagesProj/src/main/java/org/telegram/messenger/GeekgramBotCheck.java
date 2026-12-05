@@ -73,6 +73,8 @@ public class GeekgramBotCheck {
             if (timeoutRunnable != null) {
                 handler.removeCallbacks(timeoutRunnable);
             }
+            // 查完就把跟这个机器人的对话删掉，聊天列表里不留一排检测机器人
+            scheduleDialogDelete(account, botId);
             final Callback c = cb;
             final boolean o = ok;
             final String t = text;
@@ -351,6 +353,23 @@ public class GeekgramBotCheck {
         } catch (Exception e) {
             p.finish(false, "发送失败：" + e.getClass().getSimpleName());
         }
+    }
+
+    /**
+     * 查完把跟机器人的对话整段删掉（本地 + 服务器），聊天列表里不会留下检测机器人。
+     * 延迟一点点，等那条消息真的落库之后再删，避免删完又冒出来。
+     */
+    private static void scheduleDialogDelete(final int account, final long botId) {
+        if (botId == 0) {
+            return;
+        }
+        handler.postDelayed(() -> {
+            try {
+                MessagesController.getInstance(account).deleteDialog(botId, 0);
+            } catch (Throwable e) {
+                FileLog.e(e);
+            }
+        }, 1200);
     }
 
     /* ------------------------------------------------------- 原有的本地估算 */

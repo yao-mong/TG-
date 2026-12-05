@@ -158,6 +158,35 @@ public class GeekgramAccountImport {
         return new File(stageDir(), FLAG_NAME).exists();
     }
 
+    /**
+     * 一次性修复：以前导入过账号数据的安装，userconfig 里还留着「聊天列表已加载完」的标记，
+     * 升级到这版后第一次启动时清掉它。用标记兜住，只跑一次，不会每次启动都重新同步。
+     */
+    public static void fixDialogsOnce(Context context) {
+        if (context == null) {
+            return;
+        }
+        try {
+            if (!isMainProcess(context)) {
+                return;
+            }
+            SharedPreferences flag = context.getSharedPreferences("geekgram_fix", Context.MODE_PRIVATE);
+            if (flag.getBoolean("dialog_state_fixed_v2", false)) {
+                return;
+            }
+            SharedPreferences imp = context.getSharedPreferences(FORCE_LOGOUT_PREF, Context.MODE_PRIVATE);
+            if (imp.getLong(KEY_IMPORTED_AT, 0) > 0) {
+                for (int a = 0; a < 16; a++) {
+                    resetDialogLoadState(a);
+                }
+                FileLog.d("GeekgramAccountImport: dialog load state repaired for imported accounts");
+            }
+            flag.edit().putBoolean("dialog_state_fixed_v2", true).commit();
+        } catch (Throwable e) {
+            FileLog.e(e);
+        }
+    }
+
     // ---------------------------------------------------------------- 启动侧
 
     /**
@@ -215,6 +244,9 @@ public class GeekgramAccountImport {
                     if (writePrefs(stagedPrefs, a)) {
                         touched = true;
                         accounts++;
+                        // 配置是从旧手机导出来的，里面带着旧机的「聊天列表已加载完」标记，
+                        // 不清掉新机就不会向服务器要聊天列表（表现为列表空白、搜索却搜得到）
+                        resetDialogLoadState(a);
                     }
                 }
 
@@ -283,6 +315,40 @@ public class GeekgramAccountImport {
                 //noinspection ResultOfMethodCallIgnored
                 f.delete();
             }
+        }
+    }
+
+    /**
+     * 清掉「聊天列表已加载」这套状态。
+     *
+     * 导入的 userconfig 是旧手机导出来的，里面写着 2dialogsLoadOffsetId = Integer.MAX_VALUE
+     * （旧机上「对话已经全部加载完」的标记）。新机沿用它之后，客户端认为服务器上没有
+     * 更多对话，直接跳过 messages.getDialogs 请求 —— 于是主界面聊天列表空白；
+     * 搜索走的是 messages.search 这个独立接口，所以照样能搜到聊天记录。
+     * 这里把标记清掉，让它重新向服务器拉一次完整列表。
+     */
+    private static void resetDialogLoadState(int account) {
+        try {
+            String prefName = account == 0 ? "userconfing" : ("userconfig" + account);
+            SharedPreferences p = ApplicationLoader.applicationContext
+                    .getSharedPreferences(prefName, Context.MODE_PRIVATE);
+            SharedPreferences.Editor editor = p.edit();
+            boolean changed = false;
+            for (String key : p.getAll().keySet()) {
+                if (key.startsWith("2dialogsLoadOffset")
+                        || key.startsWith("2pinnedDialogsLoaded")
+                        || key.startsWith("2totalDialogsLoadCount")
+                        || "hasValidDialogLoadIds".equals(key)) {
+                    editor.remove(key);
+                    changed = true;
+                }
+            }
+            if (changed) {
+                editor.commit();
+                FileLog.d("GeekgramAccountImport: dialog load state reset for account " + account);
+            }
+        } catch (Throwable e) {
+            FileLog.e(e);
         }
     }
 

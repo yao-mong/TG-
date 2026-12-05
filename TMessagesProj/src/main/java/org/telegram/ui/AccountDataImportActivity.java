@@ -117,7 +117,7 @@ public class AccountDataImportActivity extends Activity {
 
     private void cloudFetch() {
         if (!GeekgramCloud.isLoggedIn()) {
-            GeekgramCloudAuth.show(this, this::cloudFetch);
+            GeekgramCloudAuthActivity.start(this, GeekgramCloudAuthActivity.MODE_LOGIN, this::cloudFetch);
             return;
         }
         Toast.makeText(this, "正在读取云端备份…", Toast.LENGTH_SHORT).show();
@@ -135,8 +135,12 @@ public class AccountDataImportActivity extends Activity {
                 ArrayList<JSONObject> files = GeekgramCloud.toList(
                         r.data == null ? null : r.data.optJSONArray("files"));
                 if (files.isEmpty()) {
-                    Toast.makeText(this, "云端还没有备份：先在旧手机上「设置 → Geekgram → 云端备份」上传一份",
-                            Toast.LENGTH_LONG).show();
+                    new AlertDialog.Builder(this)
+                            .setTitle("云端备份")
+                            .setMessage("这个云端账号下还没有备份。\n\n先在旧手机上「设置 → Geekgram → 云端备份」上传一份，这里就能取回。")
+                            .setPositiveButton("切换账号", (d, w) -> switchCloudAccount())
+                            .setNegativeButton("知道了", null)
+                            .show();
                     return;
                 }
                 CharSequence[] names = new CharSequence[files.size()];
@@ -146,12 +150,22 @@ public class AccountDataImportActivity extends Activity {
                             + GeekgramCloud.readableSize(o.optLong("size"));
                 }
                 new AlertDialog.Builder(this)
-                        .setTitle("云端备份")
+                        .setTitle("云端备份 · " + GeekgramCloud.getEmail())
                         .setItems(names, (d, which) -> downloadAndImport(files.get(which)))
+                        .setNeutralButton("切换账号", (d, w) -> switchCloudAccount())
                         .setNegativeButton("取消", null)
                         .show();
             });
         }, "gk-import-cloud").start();
+    }
+
+    /** 退出当前云端账号，回到登录页换一个邮箱 */
+    private void switchCloudAccount() {
+        GeekgramCloud.logout();
+        if (cloudValue != null) {
+            cloudValue.setText(cloudLabel());
+        }
+        GeekgramCloudAuthActivity.start(this, GeekgramCloudAuthActivity.MODE_LOGIN, this::cloudFetch);
     }
 
     private void downloadAndImport(final JSONObject obj) {
